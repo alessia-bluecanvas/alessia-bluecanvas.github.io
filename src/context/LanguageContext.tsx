@@ -1,5 +1,6 @@
 "use client";
 
+import { getSiteCopy } from "@/data/site-copy";
 import { useEffect, useSyncExternalStore } from "react";
 import {
   getLocaleSnapshot,
@@ -17,7 +18,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     hydrateLocaleFromStorage();
   }, []);
 
-  return <>{children}</>;
+  const { locale } = useLocale();
+  return (
+    <>
+      <a href="#main-content" className="skip-link">
+        {getSiteCopy(locale).skipLink}
+      </a>
+      {children}
+    </>
+  );
 }
 
 export function useLocale(): {

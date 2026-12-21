@@ -98,7 +98,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-4 md:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <nav aria-label={copy.navAria.primary}>
               <ul className="flex items-center gap-1 lg:gap-2">
                 {copy.nav.map((item) => {
@@ -144,7 +144,7 @@ export function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <LanguageSwitch compact />
             <button
               type="button"
@@ -169,7 +169,7 @@ export function Navbar() {
           <nav
             id="mobile-navigation-panel"
             aria-label={copy.navAria.mobile}
-            className="border-t border-border bg-paper md:hidden"
+            className="border-t border-border bg-paper lg:hidden"
           >
             <ul className="editorial-container divide-y divide-border py-2">
               {copy.nav.map((item) => {

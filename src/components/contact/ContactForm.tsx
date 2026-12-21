@@ -13,7 +13,7 @@ interface FormState {
   message: string;
 }
 
-type FormErrors = Partial<Record<"name" | "email" | "message", string>>;
+type FormErrors = Partial<Record<"name" | "email" | "message", boolean>>;
 
 export function ContactForm() {
   const { locale } = useLocale();
@@ -28,7 +28,8 @@ export function ContactForm() {
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [statusMessage, setStatusMessage] = useState<string>("");
+  type StatusKey = Extract<keyof typeof f, `status${string}`>;
+  const [status, setStatus] = useState<StatusKey | null>(null);
   const [copiedBrief, setCopiedBrief] = useState(false);
 
   const selectedProjectType =
@@ -37,13 +38,13 @@ export function ContactForm() {
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (form.name.trim().length < 2) {
-      next.name = f.nameError;
+      next.name = true;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      next.email = f.emailError;
+      next.email = true;
     }
     if (form.message.trim().length < 15) {
-      next.message = f.messageError;
+      next.message = true;
     }
     return next;
   };
@@ -63,7 +64,7 @@ export function ContactForm() {
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
-      setStatusMessage(f.statusFixFields);
+      setStatus("statusFixFields");
       return;
     }
 
@@ -73,7 +74,7 @@ export function ContactForm() {
     const body = encodeURIComponent(buildBriefText());
     const mailtoUrl = `mailto:${info.email}?subject=${subject}&body=${body}`;
 
-    setStatusMessage(f.statusOpeningMail);
+    setStatus("statusOpeningMail");
     window.location.assign(mailtoUrl);
   };
 
@@ -81,16 +82,16 @@ export function ContactForm() {
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
-      setStatusMessage(f.statusFixCopy);
+      setStatus("statusFixCopy");
       return;
     }
     try {
       await navigator.clipboard.writeText(buildBriefText());
       setCopiedBrief(true);
-      setStatusMessage(`${f.statusCopiedPrefix} ${info.email}.`);
+      setStatus("statusCopiedPrefix");
       window.setTimeout(() => setCopiedBrief(false), 2600);
     } catch {
-      setStatusMessage(f.statusClipboardBlocked);
+      setStatus("statusClipboardBlocked");
     }
   };
 
@@ -141,7 +142,7 @@ export function ContactForm() {
             className="mt-1.5 flex items-center gap-1.5 text-xs text-vermilion-ink"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{errors.name}</span>
+            <span>{f.nameError}</span>
           </p>
         ) : null}
       </div>
@@ -182,7 +183,7 @@ export function ContactForm() {
             className="mt-1.5 flex items-center gap-1.5 text-xs text-vermilion-ink"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{errors.email}</span>
+            <span>{f.emailError}</span>
           </p>
         ) : null}
       </div>
@@ -252,7 +253,7 @@ export function ContactForm() {
             className="mt-1.5 flex items-center gap-1.5 text-xs text-vermilion-ink"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{errors.message}</span>
+            <span>{f.messageError}</span>
           </p>
         ) : null}
       </div>
@@ -286,9 +287,11 @@ export function ContactForm() {
       </div>
 
       <div aria-live="polite" className="min-h-5">
-        {statusMessage ? (
+        {status ? (
           <p className="font-mono-tech text-xs text-muted-text">
-            {statusMessage}
+            {status === "statusCopiedPrefix"
+              ? `${f[status]} ${info.email}.`
+              : f[status]}
           </p>
         ) : null}
       </div>

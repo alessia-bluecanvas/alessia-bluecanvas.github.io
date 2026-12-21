@@ -58,7 +58,7 @@ export function BeforeAfterComparison({
         </div>
       </div>
       <p className="text-sm text-muted-text">
-        <strong className="font-medium text-ink">
+        <strong className="block font-medium text-ink">
           {cs.designRationalePrefix}
         </strong>{" "}
         {comparison.rationale}

@@ -217,7 +217,7 @@ input[type="range"].editorial-range::-moz-range-thumb {
 
 /* Print refinements for /cv */
 @media print {
-  header,
+  header.sticky,
   footer,
   .no-print {
     display: none !important;

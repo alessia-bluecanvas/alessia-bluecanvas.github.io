@@ -63,6 +63,7 @@ export default function RootLayout({
     name: personalInfo.realName,
     alternateName: personalInfo.studioName,
     jobTitle: personalInfo.role,
+    sameAs: personalInfo.socials.map((link) => link.href),
     description: siteCopy.meta.description,
   };
 
@@ -70,9 +71,6 @@ export default function RootLayout({
     <html lang="it">
       <body className="bg-paper text-ink antialiased">
         <LanguageProvider>
-          <a href="#main-content" className="skip-link">
-            {siteCopy.skipLink}
-          </a>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

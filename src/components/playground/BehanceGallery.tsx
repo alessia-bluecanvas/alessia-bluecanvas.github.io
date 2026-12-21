@@ -1,16 +1,18 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { getBehanceConfig, type BehanceItem } from "@/data/behance";
+import { behanceProfile, graphicStudies } from "@/data/behance";
 import { getSiteCopy } from "@/data/site-copy";
 import { useLocale } from "@/context/LanguageContext";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 
-function PlaygroundPlate({ item }: { item: BehanceItem }) {
-  switch (item.motif) {
+function PlaygroundPlate({ motif, title }: {
+  motif: (typeof graphicStudies)[number]["motif"];
+  title: string;
+}) {
+  switch (motif) {
     case "grid-type":
       return (
-        <svg viewBox="0 0 360 420" role="img" aria-label={item.title} className="h-full w-full">
+        <svg viewBox="0 0 360 420" role="img" aria-label={title} className="h-full w-full">
           <rect width="360" height="420" fill="#151515" />
           <g stroke="#2C2C29" strokeWidth="1">
             <line x1="90" y1="0" x2="90" y2="420" />
@@ -33,7 +35,7 @@ function PlaygroundPlate({ item }: { item: BehanceItem }) {
       );
     case "ui-dial":
       return (
-        <svg viewBox="0 0 480 300" role="img" aria-label={item.title} className="h-full w-full">
+        <svg viewBox="0 0 480 300" role="img" aria-label={title} className="h-full w-full">
           <rect width="480" height="300" fill="#ECEAE3" />
           <circle cx="165" cy="150" r="88" fill="#F4F3EE" stroke="#151515" strokeWidth="2" />
           <circle cx="165" cy="150" r="64" fill="none" stroke="#D8D7D1" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -50,7 +52,7 @@ function PlaygroundPlate({ item }: { item: BehanceItem }) {
       );
     case "kinetic-rings":
       return (
-        <svg viewBox="0 0 360 360" role="img" aria-label={item.title} className="h-full w-full">
+        <svg viewBox="0 0 360 360" role="img" aria-label={title} className="h-full w-full">
           <rect width="360" height="360" fill="#F4F3EE" />
           {[132, 108, 84, 60, 36].map((r, idx) => (
             <circle
@@ -69,7 +71,7 @@ function PlaygroundPlate({ item }: { item: BehanceItem }) {
       );
     case "editorial-poster":
       return (
-        <svg viewBox="0 0 360 420" role="img" aria-label={item.title} className="h-full w-full">
+        <svg viewBox="0 0 360 420" role="img" aria-label={title} className="h-full w-full">
           <rect width="360" height="420" fill="#ECEAE3" />
           <rect x="28" y="28" width="304" height="364" fill="#F4F3EE" stroke="#151515" strokeWidth="1.6" />
           <text x="48" y="72" fill="#C63310" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
@@ -85,7 +87,7 @@ function PlaygroundPlate({ item }: { item: BehanceItem }) {
       );
     case "monogram-study":
       return (
-        <svg viewBox="0 0 360 360" role="img" aria-label={item.title} className="h-full w-full">
+        <svg viewBox="0 0 360 360" role="img" aria-label={title} className="h-full w-full">
           <rect width="360" height="360" fill="#151515" />
           <rect x="76" y="76" width="96" height="208" fill="none" stroke="#F4F3EE" strokeWidth="2.2" />
           <path d="M188 76 C256 76 286 124 286 180 C286 236 256 284 188 284 Z" fill="#FF4D24" />
@@ -95,7 +97,7 @@ function PlaygroundPlate({ item }: { item: BehanceItem }) {
       );
     default:
       return (
-        <svg viewBox="0 0 480 300" role="img" aria-label={item.title} className="h-full w-full">
+        <svg viewBox="0 0 480 300" role="img" aria-label={title} className="h-full w-full">
           <rect width="480" height="300" fill="#F4F3EE" />
           {Array.from({ length: 16 }, (_, idx) => (
             <rect
@@ -116,7 +118,6 @@ function PlaygroundPlate({ item }: { item: BehanceItem }) {
 export function BehanceGallery() {
   const { locale } = useLocale();
   const playgroundCopy = getSiteCopy(locale).sections.playground;
-  const config = getBehanceConfig(locale);
 
   return (
     <section
@@ -134,61 +135,32 @@ export function BehanceGallery() {
         />
 
         <div className="columns-1 gap-6 space-y-6 md:columns-2 lg:columns-3">
-          {config.items.map((item) => (
-            <article
-              key={item.id}
+          {graphicStudies.map((item, index) => (
+            <figure
+              key={item.motif}
               className="group break-inside-avoid border border-border bg-paper transition-colors duration-200 hover:border-ink"
             >
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block focus-visible:outline-vermilion"
-              >
-                <div className="overflow-hidden border-b border-border bg-paper-alt">
-                  <div className="transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none">
-                    <PlaygroundPlate item={item} />
-                  </div>
+              <div className="overflow-hidden border-b border-border bg-paper-alt">
+                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none">
+                  <PlaygroundPlate motif={item.motif} title={item[locale]} />
                 </div>
-                <div className="space-y-2.5 p-5">
-                  <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
-                    <span className="text-vermilion-ink">
-                      {item.index} · {item.category}
-                    </span>
-                    <span className="text-muted-text">{item.year}</span>
-                  </div>
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-lg font-medium text-ink transition-colors group-hover:text-vermilion-ink">
-                      {item.title}
-                    </h3>
-                    <ArrowUpRight
-                      className="mt-1 h-4 w-4 shrink-0 text-muted-text transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-text">
-                    {item.description}
-                  </p>
-                </div>
-              </a>
-            </article>
+              </div>
+              <figcaption className="flex items-center gap-3 p-5 font-display text-lg font-medium">
+                <span className="font-mono-tech text-xs text-vermilion-ink">
+                  0{index + 1}
+                </span>
+                {item[locale]}
+              </figcaption>
+            </figure>
           ))}
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-border pt-8 sm:flex-row sm:items-center">
-          <div className="space-y-1">
-            <p className="font-mono-tech text-xs text-ink">
-              {config.profileHandle}
-            </p>
-            {config.isPlaceholderProfile ? (
-              <p className="text-xs text-muted-text">
-                {config.configurationNote}
-              </p>
-            ) : null}
-          </div>
-
+          <p className="font-mono-tech text-xs text-ink">
+            {behanceProfile.handle}
+          </p>
           <a
-            href={config.profileUrl}
+            href={behanceProfile.href}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex min-h-12 shrink-0 items-center gap-2 rounded-[2px] bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-vermilion"

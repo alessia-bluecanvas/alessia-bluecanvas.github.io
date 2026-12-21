@@ -235,9 +235,9 @@ export function OrderChaosExperiment() {
               <p className="micro-label text-vermilion-ink">
                 {expCopy.controlEyebrow}
               </p>
-              <blockquote className="font-display text-2xl font-medium leading-tight tracking-tight text-ink md:text-3xl">
-                “{expCopy.statement}”
-              </blockquote>
+              <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-ink md:text-3xl">
+                {expCopy.statement}
+              </h3>
               <p className="text-sm leading-relaxed text-muted-text">
                 {expCopy.controlBody}
               </p>

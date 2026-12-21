@@ -138,10 +138,7 @@ export function HeroSection() {
                       >
                         {phase.number}
                       </span>
-                      <span className="block font-display text-xs font-medium sm:hidden">
-                        {phase.shortLabel}
-                      </span>
-                      <span className="hidden truncate font-display text-xs font-medium sm:block">
+                      <span className="block font-display text-xs font-medium">
                         {phase.label}
                       </span>
                     </button>
@@ -192,7 +189,7 @@ export function HeroSection() {
               >
                 <span className="font-display text-sm font-medium text-ink sm:text-base">
                   {activeStage === 2
-                    ? `“${copy.hero.intersectionStatement}”`
+                    ? copy.hero.intersectionStatement
                     : copy.hero.defaultBannerCaption}
                 </span>
                 <span className="font-mono-tech text-[11px] text-muted-text">

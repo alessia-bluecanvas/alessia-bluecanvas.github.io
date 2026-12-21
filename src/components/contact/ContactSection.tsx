@@ -87,11 +87,6 @@ export function ContactSection() {
                     )}
                   </button>
                 </div>
-                {info.emailIsPlaceholder ? (
-                  <p className="font-mono-tech text-[11px] text-muted-text">
-                    {contactCopy.placeholderEmailNote}
-                  </p>
-                ) : null}
               </div>
 
               <div className="space-y-3">
@@ -99,38 +94,34 @@ export function ContactSection() {
                   {contactCopy.elsewhereLabel}
                 </p>
                 <ul className="divide-y divide-border border-t border-border">
-                  {info.socials
-                    .filter((item) => item.id !== "email")
-                    .map((social) => (
-                      <li key={social.id}>
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex min-h-12 items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-vermilion-ink"
-                        >
-                          <span className="font-display text-base font-medium text-ink group-hover:text-vermilion-ink">
-                            {social.label}
-                          </span>
-                          <span className="flex items-center gap-2 font-mono-tech text-xs text-muted-text">
-                            <span>{social.handle}</span>
-                            <ArrowUpRight
-                              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              aria-hidden="true"
-                            />
-                          </span>
-                        </a>
-                      </li>
-                    ))}
+                  {info.socials.map((social) => (
+                    <li key={social.id}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex min-h-12 flex-wrap items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-vermilion-ink"
+                      >
+                        <span className="font-display text-base font-medium text-ink group-hover:text-vermilion-ink">
+                          {social.label}
+                        </span>
+                        <span className="flex items-center gap-2 font-mono-tech text-xs text-muted-text">
+                          <span>{social.handle}</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
 
             <div className="rounded-[2px] border border-border bg-paper-alt/70 p-4 text-xs leading-relaxed text-muted-text">
               <p className="font-mono-tech uppercase tracking-wider text-ink">
-                {info.availability.isConfirmed
-                  ? contactCopy.availabilityConfirmed
-                  : info.availability.statusLabel}
+                {info.availability.statusLabel}
               </p>
               <p className="mt-1">{info.availability.publicNote}</p>
             </div>

@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   if (!study) {
     return {
-      title: "Case Study non trovata",
+      title: "Caso studio non trovato",
     };
   }
 

@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
             color: "#575752",
           }}
         >
-          <span>UX Research · Information Architecture · Visual Systems</span>
+          <span>Ricerca UX · Interfacce · Prototipi</span>
           <div
             style={{
               width: 24,

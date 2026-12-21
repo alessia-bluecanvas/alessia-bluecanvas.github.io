@@ -5,39 +5,32 @@ export const caseStudiesIt: CaseStudy[] = [
     slug: "fintech-mobile-experience",
     number: "01",
     title: "Vela Pay",
-    subtitle: "Finanza personale serena per redditi freelance imprevedibili.",
-    category: "Esperienza Mobile Fintech",
+    subtitle: "Quanto posso spendere dopo aver pagato le tasse?",
+    category: "App per freelance",
     year: "2026",
     role: "Lead UX/UI Designer",
-    duration: "Studio concept di 8 settimane",
+    duration: "8 settimane",
     isDemo: true,
-    demoNotice:
-      "Template di case study dimostrativa — sostituisci con un progetto fintech o mobile reale di Alessia Raciti in src/data/case-studies.ts.",
-    problemSummary:
-      "I professionisti indipendenti gestiscono fatture irregolari, tasse trimestrali e spese personali dentro app bancarie pensate per stipendi mensili fissi.",
+    problemSummary: "Per chi lavora in proprio, il saldo del conto comprende anche i soldi da mettere da parte per le tasse.",
     cardSpan: "wide",
     accentTone: "#FF4D24",
     coverMotif: "fintech",
     prototypeLink: {
       label: "Prototipo Figma interattivo",
       href: null,
-      note: "Inserisci l'URL reale del tuo prototipo Figma in src/data/case-studies.ts quando pubblichi questa case study.",
     },
     overview: {
-      summary:
-        "Vela Pay esplora un'esperienza di mobile banking e gestione del cash-flow pensata per creativi e consulenti autonomi. Anziché sommergere gli utenti con estratti conto densi, l'interfaccia separa la liquidità davvero spendibile dalle riserve fiscali nel momento esatto in cui arriva una fattura.",
+      summary: "Quando arriva un pagamento, Vela Pay mostra quanto accantonare e quanto resta disponibile.",
       deliverables: [
         "Sintesi interviste qualitative",
         "Modello mentale cash-flow & IA",
         "Wireframe mobile end-to-end",
         "UI kit mobile accessibile & design token",
       ],
-      teamContext:
-        "Concept UX/UI dimostrativo individuale strutturato per handoff di studio.",
+      teamContext: "Progetto individuale per smartphone.",
     },
     contextAndChallenge: {
-      narrative:
-        "Le app bancarie tradizionali trattano ogni bonifico in entrata come immediatamente spendibile. Per un freelance questo appiattimento visivo genera ansia costante: un singolo saldo nasconde tasse future, acconti e costi fissi di studio.",
+      narrative: "Il saldo cambia a ogni incasso. Tasse e spese fisse, invece, scadono in momenti diversi.",
       constraints: [
         "Leggibilità immediata mobile-first su viewport da 375 px senza nascondere cifre critiche",
         "Rigorosa conformità WCAG 2.2 AA per cifre tabellari e indicatori di stato",
@@ -45,8 +38,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     myRole: {
-      summary:
-        "Responsabile dell'intero ciclo del Double Diamond: dalle interviste esplorative e mappatura del modello mentale fino all'interaction design, gerarchia tipografica e validazione di usabilità.",
+      summary: "Il progetto copre la ricerca, la struttura della schermata iniziale e i test sul prototipo.",
       responsibilities: [
         "Strutturare le domande di ricerca attorno ad abitudini finanziarie e trigger emotivi",
         "Mappare i flussi chiave: incasso fattura, ripartizione fiscale e controllo autonomia mensile",
@@ -55,8 +47,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     research: {
-      approach:
-        "Desk research sui flussi finanziari del lavoro autonomo abbinata a walkthrough di scenario per osservare come i freelance dividono oggi gli incassi tra fogli di calcolo e conti secondari.",
+      approach: "Il confronto parte da due abitudini diffuse, tenere un foglio di calcolo e spostare i risparmi su un secondo conto.",
       methods: [
         "Interviste contestuali",
         "Analisi di fogli di calcolo esistenti",
@@ -153,8 +144,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     ],
     ideation: {
-      summary:
-        "Esplorate tre architetture di schermata home prima di selezionare un registro editoriale a due livelli che privilegia chiarezza immediata rispetto a grafici decorativi.",
+      summary: "Tra tre versioni della schermata iniziale, quella scelta mostra prima la cifra disponibile e poi le riserve.",
       explorations: [
         {
           label: "Direzione A — Dashboard con grafici ad anello",
@@ -177,8 +167,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     wireframes: {
-      summary:
-        "I wireframe low-fidelity si sono concentrati sulla riduzione del flusso di ripartizione da sei schermate frammentate a un singolo foglio di conferma focalizzato.",
+      summary: "Una sola schermata di conferma riunisce i sei passaggi iniziali.",
       comparison: {
         title: "Flusso di incasso e accantonamento fiscale",
         beforeLabel: "Prima — Pattern bancario frammentato",
@@ -198,8 +187,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     },
     visualDesign: {
-      summary:
-        "Una palette editoriale monocromatica con cifre monospaziate tabellari trasforma il controllo finanziario in una lettura calma anziché in una schermata frenetica da trading.",
+      summary: "Le cifre hanno la stessa larghezza, così gli importi si possono confrontare in colonna.",
       principles: [
         "Cifre tabellari (`font-variant-numeric: tabular-nums`) su ogni saldo e riga movimento",
         "Contrasto tipografico netto tra stati Spendibile, Riservato e In attesa",
@@ -213,8 +201,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     designSystem: {
-      summary:
-        "Costruito attorno a token semantici di superficie, inchiostro e tipografia numerica per garantire contrasto costante su card, fogli e stati.",
+      summary: "Colori e stili numerici sono condivisi tra schede, finestre e messaggi.",
       tokens: [
         { name: "--surface-paper", value: "#F4F3EE", usage: "Sfondo mobile primario", swatch: "#F4F3EE" },
         { name: "--ink-primary", value: "#151515", usage: "Saldi, titoli, azioni chiave", swatch: "#151515" },
@@ -229,8 +216,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     testingAndIteration: {
-      summary:
-        "Due round di verifica sul prototipo hanno rivelato dubbi sulla possibilità di sbloccare i fondi 'Riservati' in caso di emergenza.",
+      summary: "Dai test sul prototipo emerge un dubbio. È possibile recuperare i soldi accantonati?",
       iterations: [
         {
           round: "Iterazione 01",
@@ -249,8 +235,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     finalSolution: {
-      summary:
-        "Un compagno finanziario mobile disciplinato che rende leggibili i redditi irregolari a colpo d'occhio, rispetta il controllo dell'utente e tratta la tipografia come infrastruttura funzionale.",
+      summary: "Prima di confermare la ripartizione, si possono modificare le percentuali e vedere il nuovo saldo.",
       highlights: [
         "Lettura immediata del saldo realmente spendibile in due secondi",
         "Anteprima trasparente della ripartizione fiscale su ogni pagamento in entrata",
@@ -284,15 +269,11 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     outcomesAndLearnings: {
-      noteOnMetrics:
-        "Trattandosi di una case study dimostrativa esplicitamente segnalata, non sono riportati KPI di conversione o percentuali inventate. Sostituisci con esiti reali verificati una volta inserito un tuo progetto.",
       qualitativeOutcomes: [
-        "Dimostra come l'allineamento al modello mentale semplifichi il layout prima ancora dello styling.",
-        "Stabilisce un'architettura fintech mobile riutilizzabile e pronta per specifiche ingegneristiche reali.",
+        "La schermata iniziale separa la cifra spendibile dai soldi accantonati.",
       ],
       learnings: [
-        "La chiarezza finanziaria è innanzitutto un problema di gerarchia editoriale, non di grafici.",
-        "Il microcopy legato al denaro ('Riserva' vs. 'Bloccato') modella direttamente la fiducia emotiva.",
+        "La parola “bloccato” fa pensare che la somma non sia più disponibile. “Accantonato” descrive meglio cosa succede.",
       ],
     },
   },
@@ -300,39 +281,32 @@ export const caseStudiesIt: CaseStudy[] = [
     slug: "healthcare-service-redesign",
     number: "02",
     title: "CuraLink",
-    subtitle:
-      "Ridurre il carico cognitivo nella prenotazione di visite ambulatoriali.",
-    category: "Redesign Servizio Sanitario",
+    subtitle: "Prenotare una visita specialistica in quattro passaggi.",
+    category: "Prenotazioni sanitarie",
     year: "2025",
     role: "UX Researcher & Product Designer",
-    duration: "Studio service design di 10 settimane",
+    duration: "10 settimane",
     isDemo: true,
-    demoNotice:
-      "Template di case study dimostrativa — sostituisci con un progetto sanitario o di servizio pubblico reale di Alessia Raciti in src/data/case-studies.ts.",
-    problemSummary:
-      "I pazienti che prenotano visite specialistiche affrontano codici di impegnativa frammentati, disponibilità poco chiare e moduli densi in momenti già stressanti.",
+    problemSummary: "Per vedere le date disponibili, i pazienti devono prima interpretare i codici dell’impegnativa.",
     cardSpan: "standard",
     accentTone: "#151515",
     coverMotif: "healthcare",
     prototypeLink: {
       label: "Service blueprint & flusso navigabile",
       href: null,
-      note: "Collega qui un prototipo Figma o FigJam esterno quando disponibile.",
     },
     overview: {
-      summary:
-        "CuraLink ripensa la prenotazione ambulatoriale e la preparazione pre-visita su mobile e desktop, concentrandosi sull'accessibilità per persone anziane, caregiver e pazienti alla prima prenotazione.",
+      summary: "CuraLink permette di cercare una sede e prenotare una visita per sé o per un familiare, da telefono o computer.",
       deliverables: [
         "Service blueprint tra touchpoint digitali e sportello",
         "Architettura form accessibile WCAG 2.2 AA",
         "Flusso di prenotazione progressivo & checklist pre-visita",
         "Linee guida di linguaggio chiaro",
       ],
-      teamContext: "Studio dimostrativo end-to-end di UX/UI service redesign.",
+      teamContext: "Servizio ambulatoriale online e allo sportello.",
     },
     contextAndChallenge: {
-      narrative:
-        "I portali sanitari spesso rispecchiano gli schemi interni dei database ospedalieri invece dell'intento del paziente. Chiedere di decifrare codici di reparto prima ancora di mostrare le date disponibili causa abbandoni e centralini sovraccarichi.",
+      narrative: "Il portale chiede di scegliere un reparto anche a chi conosce solo il nome della visita.",
       constraints: [
         "Utilizzabile senza sforzo da tastiera, screen reader e con zoom browser al 200%",
         "Alto impatto emotivo: errori e stati ambigui generano ansia concreta",
@@ -340,8 +314,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     myRole: {
-      summary:
-        "Guidata mappatura del servizio, audit di accessibilità, riscrittura in linguaggio semplice e specifiche UI responsive.",
+      summary: "Il lavoro riguarda la sequenza dei passaggi, l’accessibilità e la riscrittura dei testi.",
       responsibilities: [
         "Analizzare i percorsi di prenotazione esistenti per carico cognitivo e barriere WCAG",
         "Riprogettare la validazione multi-step con indicazioni chiare di recupero errore",
@@ -350,8 +323,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     research: {
-      approach:
-        "Analisi dei colli di bottiglia più frequenti nella prenotazione ambulatoriale unita a valutazione euristica di accessibilità secondo i criteri WCAG 2.2 AA.",
+      approach: "L’analisi individua i passaggi in cui è più facile commettere errori e verifica i requisiti WCAG 2.2 AA.",
       methods: [
         "Audit euristico di accessibilità",
         "Mappatura scenari caregiver",
@@ -448,8 +420,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     ],
     ideation: {
-      summary:
-        "Confrontata la ricerca sedi basata su mappa rispetto a quella basata su lista, validando che una lista comparativa strutturata funziona molto meglio su mobile e con tecnologie assistive.",
+      summary: "Una lista permette di confrontare le sedi anche senza consultare la mappa.",
       explorations: [
         {
           label: "Ricerca cliniche basata su mappa",
@@ -472,8 +443,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     wireframes: {
-      summary:
-        "I wireframe hanno rimosso ogni elemento decorativo così da verificare presto stati di errore, campi obbligatori e ordine di focus.",
+      summary: "I wireframe mostrano campi obbligatori, messaggi di errore e ordine di navigazione da tastiera.",
       comparison: {
         title: "Scoperta degli slot di appuntamento",
         beforeLabel: "Prima — Griglia mensile vuota",
@@ -493,8 +463,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     },
     visualDesign: {
-      summary:
-        "Tipografia editoriale ad alto contrasto abbinata a separatori nitidi garantisce leggibilità con zoom al 200% e sotto luci intense in sala d'attesa.",
+      summary: "Testi a contrasto elevato e separatori distinguono le sezioni anche con lo zoom al 200%.",
       principles: [
         "Corpo minimo di 16 px e interlinea ampia (1,6) su tutte le istruzioni cliniche",
         "Anelli di focus ben visibili (`2px solid #FF4D24` con offset) su ogni controllo",
@@ -508,8 +477,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     designSystem: {
-      summary:
-        "Un sottoinsieme UI sanitario sobrio centrato su form accessibili, avvisi semantici e schede riepilogative pronte per la stampa.",
+      summary: "La libreria comprende moduli, avvisi e riepiloghi stampabili.",
       tokens: [
         { name: "--hc-canvas", value: "#F4F3EE", usage: "Sfondo carta caldo anti-abbagliamento", swatch: "#F4F3EE" },
         { name: "--hc-ink", value: "#151515", usage: "Istruzioni cliniche primarie (16,5:1)", swatch: "#151515" },
@@ -524,8 +492,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     testingAndIteration: {
-      summary:
-        "Verifiche mirate hanno testato la navigazione solo da tastiera, la tenuta allo zoom e la chiarezza per i caregiver.",
+      summary: "I test riguardano la tastiera, lo zoom e le prenotazioni per conto di altre persone.",
       iterations: [
         {
           round: "Iterazione 01",
@@ -544,8 +511,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     finalSolution: {
-      summary:
-        "Un flusso ambulatoriale empatico e allineato a WCAG che trasforma un compito amministrativo stressante in quattro passi prevedibili e rassicuranti.",
+      summary: "Al termine della prenotazione si possono controllare i dati e stampare le istruzioni per la visita.",
       highlights: [
         "Piena operabilità da tastiera e screen reader su calendario e stepper",
         "Guida in linguaggio semplice per ricette e supporto ai caregiver",
@@ -579,14 +545,11 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     outcomesAndLearnings: {
-      noteOnMetrics:
-        "Template dimostrativo — non sono dichiarati KPI ospedalieri inventati né percentuali di abbandono fittizie.",
       qualitativeOutcomes: [
-        "Mostra come il service design orientato all'accessibilità si integri nella direzione visiva fin dall'inizio.",
+        "Il riepilogo raccoglie data, sede e documenti da portare alla visita.",
       ],
       learnings: [
-        "Un buon UX writing è spesso il miglioramento di accessibilità più efficace nei form complessi.",
-        "Progettare per l'utente più sotto stress migliora la chiarezza per tutti.",
+        "Un esempio accanto al campo aiuta a trovare il codice giusto sull’impegnativa.",
       ],
     },
   },
@@ -594,40 +557,32 @@ export const caseStudiesIt: CaseStudy[] = [
     slug: "ecommerce-design-system",
     number: "03",
     title: "Atelier Forma",
-    subtitle:
-      "Un design system editoriale modulare per il retail multi-brand.",
-    category: "Design System E-commerce",
+    subtitle: "Un catalogo online per più marchi.",
+    category: "Design system per e-commerce",
     year: "2025",
     role: "Design Systems Lead",
-    duration: "Architettura di sistema di 12 settimane",
+    duration: "12 settimane",
     isDemo: true,
-    demoNotice:
-      "Template di case study dimostrativa — sostituisci con un progetto reale di design system o e-commerce di Alessia Raciti in src/data/case-studies.ts.",
-    problemSummary:
-      "Storefront retail in crescita accumulavano card prodotto incoerenti, banner promozionali improvvisati e stili di checkout fragili tra desktop e mobile.",
+    problemSummary: "Prezzi, filtri e pulsanti di acquisto cambiano da un marchio all’altro e tra telefono e computer.",
     cardSpan: "standard",
     accentTone: "#FF4D24",
     coverMotif: "ecommerce",
     prototypeLink: {
       label: "Libreria token & specifiche componenti",
       href: null,
-      note: "Collega il tuo Design System Figma o Storybook quando pronto.",
     },
     overview: {
-      summary:
-        "Atelier Forma è un design system e-commerce tokenizzato progettato per bilanciare racconto editoriale del brand e percorsi di acquisto e checkout rapidi e limpidi.",
+      summary: "Atelier Forma raccoglie in un’unica libreria i componenti del catalogo, del carrello e del pagamento.",
       deliverables: [
         "Tassonomia token multilivello (Primitivi → Semantici → Componenti)",
         "42 componenti Figma responsive documentati",
         "Architettura griglia prodotto, drawer filtri e carrello",
         "Linee guida di contribuzione e governance",
       ],
-      teamContext:
-        "Progetto dimostrativo di design system strutturato per l'allineamento cross-funzionale con l'ingegneria.",
+      teamContext: "Catalogo e acquisti su desktop e mobile.",
     },
     contextAndChallenge: {
-      narrative:
-        "I brand editoriali di moda e design oscillano spesso tra due estremi: lookbook suggestivi che nascondono i controlli d'acquisto, oppure template e-commerce generici che cancellano l'identità del marchio.",
+      narrative: "Le foto delle collezioni occupano gran parte della pagina e rendono difficile trovare il pulsante di acquisto.",
       constraints: [
         "Sostenere sia lo storytelling editoriale ricco di immagini sia il filtraggio denso del catalogo",
         "Mantenere nomi di token rigorosamente semantici affinché le campagne stagionali non compromettano il contrasto",
@@ -635,8 +590,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     myRole: {
-      summary:
-        "Condotto l'audit di deriva UI, definita l'architettura dei token, costruiti i componenti Figma principali con varianti auto-layout e redatta la documentazione d'uso.",
+      summary: "Il lavoro parte dal confronto delle schermate esistenti e arriva alla documentazione dei componenti in Figma.",
       responsibilities: [
         "Inventario dell'interfaccia su PLP, PDP, ricerca e checkout",
         "Definizione scala di spaziatura, scala tipografica e coppie cromatiche verificate",
@@ -645,8 +599,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     research: {
-      approach:
-        "Audit dell'interfaccia abbinato a interviste sul flusso designer-developer per individuare dove nascevano ambiguità di handoff e incongruenze visive.",
+      approach: "Il confronto tra file di design e pagine online evidenzia dove le versioni si discostano.",
       methods: [
         "Audit inventario componenti",
         "Mappatura token design-codice",
@@ -743,8 +696,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     ],
     ideation: {
-      summary:
-        "Testate più densità di card e gerarchie di naming prima di standardizzare un modello di token a 3 livelli e una griglia editoriale svizzera a 12 colonne.",
+      summary: "Le prove mettono a confronto schede prodotto con quantità diverse di informazioni.",
       explorations: [
         {
           label: "Card prodotto con testo in sovrimpressione",
@@ -767,8 +719,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     wireframes: {
-      summary:
-        "I wireframe di sistema hanno definito esattamente gli span di colonna, il comportamento della barra sticky e le regole di collasso responsive tra 390 px, 768 px e 1440 px.",
+      summary: "I wireframe mostrano come cambiano le colonne e la barra di navigazione a 390, 768 e 1440 pixel.",
       comparison: {
         title: "Card di catalogo e architettura filtri",
         beforeLabel: "Prima — Componenti catalogo improvvisati",
@@ -788,8 +739,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     },
     visualDesign: {
-      summary:
-        "Abbina titoli editoriali in Space Grotesk a codici prodotto e prezzi tabellari in IBM Plex Mono su toni carta d'archivio caldi.",
+      summary: "I titoli usano Space Grotesk. Prezzi e codici prodotto usano IBM Plex Mono.",
       principles: [
         "Bordi sottili da 1 px (`#D8D7D1`) al posto di ombre invadenti",
         "Raggio intenzionale di 2 px per precisione architettonica",
@@ -803,8 +753,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     designSystem: {
-      summary:
-        "Ogni decisione visiva è espressa come CSS custom property documentata che rispecchia 1:1 le variabili Figma.",
+      summary: "A ogni variabile di Figma corrisponde una proprietà CSS.",
       tokens: [
         { name: "--af-bg-canvas", value: "#F4F3EE", usage: "Sfondo editoriale storefront", swatch: "#F4F3EE" },
         { name: "--af-text-primary", value: "#151515", usage: "Titoli prodotto e prezzi", swatch: "#151515" },
@@ -819,8 +768,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     testingAndIteration: {
-      summary:
-        "Stress-test dei componenti su titoli multilingua lunghi, stati esauriti e viewport mobile strette.",
+      summary: "Le prove includono titoli lunghi in più lingue, prodotti esauriti e schermi stretti.",
       iterations: [
         {
           round: "Iterazione 01",
@@ -839,8 +787,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     finalSolution: {
-      summary:
-        "Un design system retail coeso che dimostra come misura editoriale e chiarezza commerciale si rafforzino a vicenda quando poggiano su token disciplinati.",
+      summary: "I marchi possono cambiare immagini e colori mantenendo nella stessa posizione prezzi, filtri e pulsanti.",
       highlights: [
         "Corrispondenza 1:1 tra variabili Figma e CSS per un handoff fluido",
         "Regole di layout responsive a 12 colonne coerenti da 320 px a 1920 px",
@@ -874,13 +821,11 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     outcomesAndLearnings: {
-      noteOnMetrics:
-        "Template dimostrativo — non sono inclusi aumenti di fatturato o tassi di conversione inventati.",
       qualitativeOutcomes: [
-        "Stabilisce un'unica fonte di verità tra art direction del brand e ingegneria frontend.",
+        "Catalogo e carrello usano gli stessi componenti per prezzi e disponibilità.",
       ],
       learnings: [
-        "Un design system funziona grazie a regole d'uso chiare e gestione dei casi limite, non al solo numero di componenti.",
+        "Per documentare una scheda prodotto servono anche esempi con titoli lunghi e articoli esauriti.",
       ],
     },
   },
@@ -888,40 +833,32 @@ export const caseStudiesIt: CaseStudy[] = [
     slug: "digital-product-dashboard",
     number: "04",
     title: "Helios Ops",
-    subtitle:
-      "Monitoraggio operativo guidato dal segnale per team energetici distribuiti.",
-    category: "Dashboard Prodotto Digitale",
+    subtitle: "Quali anomalie della rete richiedono un intervento immediato?",
+    category: "Monitoraggio energetico",
     year: "2024",
     role: "Senior UX/UI Designer",
-    duration: "Studio architettura prodotto di 9 settimane",
+    duration: "9 settimane",
     isDemo: true,
-    demoNotice:
-      "Template di case study dimostrativa — sostituisci con un progetto SaaS o data-intensive reale di Alessia Raciti in src/data/case-studies.ts.",
-    problemSummary:
-      "Gli analisti operativi monitoravano decine di widget KPI rumorosi con uguale peso visivo, rallentando il triage durante le anomalie di rete.",
+    problemSummary: "Con 24 grafici sullo schermo, è difficile distinguere un guasto da una variazione normale.",
     cardSpan: "wide",
     accentTone: "#151515",
     coverMotif: "dashboard",
     prototypeLink: {
       label: "Workspace interattivo di triage",
       href: null,
-      note: "Inserisci un link a prototipo o demo live in src/data/case-studies.ts quando disponibile.",
     },
     overview: {
-      summary:
-        "Helios Ops ristruttura una dashboard di telemetria affollata in un workspace guidato dalle eccezioni, dove i sistemi nominali restano visivamente silenziosi e le anomalie attirano subito l'attenzione.",
+      summary: "Helios Ops ordina gli avvisi per gravità e mostra i dati di ogni impianto a fianco della lista.",
       deliverables: [
         "Task analysis degli analisti & flusso di triage",
         "Architettura di densità informativa e gerarchia",
         "Grammatica personalizzata di data visualization e tabelle",
         "Pattern di ispezione e comando keyboard-first",
       ],
-      teamContext:
-        "Studio UX/UI dimostrativo su dati complessi focalizzato sul rapporto segnale/rumore.",
+      teamContext: "Pannello di controllo per operatori di rete.",
     },
     contextAndChallenge: {
-      narrative:
-        "Gran parte delle dashboard operative fallisce non per mancanza di dati, ma per democrazia visiva: quando 24 grafici urlano allo stesso volume in colori arcobaleno, i veri incidenti spariscono nel rumore.",
+      narrative: "Durante un guasto, passare da un grafico all’altro fa perdere di vista gli altri allarmi.",
       constraints: [
         "Sostenere turni di monitoraggio di 8 ore senza affaticamento visivo",
         "Alta densità informativa su schermi da 1440 px+ restando ispezionabile su tablet da 768 px",
@@ -929,8 +866,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     myRole: {
-      summary:
-        "Riprogettata la dashboard attorno a una gerarchia per eccezioni, definita la grammatica di data visualization e progettata l'ispezione in split-pane.",
+      summary: "Il progetto definisce le priorità degli avvisi, le regole dei grafici e il pannello dei dettagli.",
       responsibilities: [
         "Mappare la sequenza di risposta agli incidenti dall'allerta iniziale al log di causa radice",
         "Sostituire indicatori radiali decorativi con sparkline ad alta precisione e fasce di soglia",
@@ -939,8 +875,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     research: {
-      approach:
-        "Analisi cognitiva dei flussi di triage unita ai principi di leggibilità nella visualizzazione dati (Tufte / Few) per ridurre l'inchiostro non informativo.",
+      approach: "L’analisi segue gli operatori dal primo avviso alla verifica dei dati dell’impianto.",
       methods: [
         "Cognitive task analysis",
         "Audit data-ink ratio",
@@ -1037,8 +972,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     ],
     ideation: {
-      summary:
-        "Abbandonate le griglie simmetriche di card KPI 4×4 in favore di una coda segnali asimmetrica abbinata a un workbench tabellare.",
+      summary: "Una coda di avvisi e una tabella sostituiscono la griglia di indicatori.",
       explorations: [
         {
           label: "Muro simmetrico di card KPI",
@@ -1061,8 +995,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     wireframes: {
-      summary:
-        "I wireframe hanno testato la gerarchia delle colonne affinché identificativi, glifi di severità e sparkline restino nitidi fino a 1024 px.",
+      summary: "I wireframe verificano la leggibilità dei codici, dei livelli di gravità e dei piccoli grafici a 1024 pixel.",
       comparison: {
         title: "Panoramica monitoraggio e triage allarmi",
         beforeLabel: "Prima — Muro uniforme di widget KPI",
@@ -1082,8 +1015,7 @@ export const caseStudiesIt: CaseStudy[] = [
       },
     },
     visualDesign: {
-      summary:
-        "Design svizzero editoriale applicato ai dati: griglie sottili, telemetria in IBM Plex Mono e uso deliberatamente parco del colore.",
+      summary: "I dati usano IBM Plex Mono. Il colore segnala le anomalie.",
       principles: [
         "Base monocromatica con Electric Vermilion riservato ai soli superamenti di soglia",
         "Icone di stato basate sulla forma abbinate a etichette testuali conformi WCAG",
@@ -1097,8 +1029,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     designSystem: {
-      summary:
-        "Primitive di componenti orientate ai dati pensate per alta chiarezza informativa senza pesantezza visiva.",
+      summary: "La libreria raccoglie righe di tabella, indicatori di stato e grafici compatti.",
       tokens: [
         { name: "--ops-surface", value: "#F4F3EE", usage: "Superficie di lavoro calibrata per luce diurna", swatch: "#F4F3EE" },
         { name: "--ops-ink", value: "#151515", usage: "Serie primarie & valori telemetrici", swatch: "#151515" },
@@ -1113,8 +1044,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     testingAndIteration: {
-      summary:
-        "Le verifiche si sono concentrate sulla velocità di scansione della tabella e sulla prevenzione di chiusure accidentali degli allarmi.",
+      summary: "I test verificano quanto è facile trovare un guasto e se si rischia di chiudere un avviso per errore.",
       iterations: [
         {
           round: "Iterazione 01",
@@ -1133,8 +1063,7 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     finalSolution: {
-      summary:
-        "Un workbench operativo disciplinato che dimostra come anche i prodotti tecnici complessi possano risultare calmi, leggibili e centrati sulle persone come la grande editoria.",
+      summary: "Gli operatori possono esaminare un guasto senza perdere di vista gli altri avvisi.",
       highlights: [
         "Gerarchia guidata dalle eccezioni che abbatte il rumore visivo",
         "Grammatica di data visualization accessibile per forma, colore e testo",
@@ -1168,13 +1097,11 @@ export const caseStudiesIt: CaseStudy[] = [
       ],
     },
     outcomesAndLearnings: {
-      noteOnMetrics:
-        "Template dimostrativo — non sono riportate riduzioni MTTR o statistiche aziendali inventate.",
       qualitativeOutcomes: [
-        "Dimostra il rigore di architettura dell'informazione applicato a interfacce tecniche ad alta densità.",
+        "La lista degli avvisi resta visibile quando si aprono i dettagli di un impianto.",
       ],
       learnings: [
-        "Rimuovere riquadri decorativi e badge di stato ridondanti sblocca una leggibilità immediata.",
+        "Una sola icona per stato lascia più spazio ai dati da confrontare.",
       ],
     },
   },

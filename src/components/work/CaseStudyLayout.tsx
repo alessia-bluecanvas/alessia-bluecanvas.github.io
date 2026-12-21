@@ -71,7 +71,7 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
             className="mt-0.5 h-4 w-4 shrink-0 text-vermilion-ink"
             aria-hidden="true"
           />
-          <p>{study.demoNotice}</p>
+          <p>{cs.demoNotice}</p>
         </div>
 
         <header className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -110,12 +110,12 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
               </dt>
               <dd className="mt-1 font-medium text-ink">{study.duration}</dd>
             </div>
-            <div className="col-span-2">
-              <dt className="font-mono-tech uppercase text-muted-text">
-                {cs.prototypeLabel}
-              </dt>
-              <dd className="mt-1">
-                {study.prototypeLink.href ? (
+            {study.prototypeLink.href && (
+              <div className="col-span-2">
+                <dt className="font-mono-tech uppercase text-muted-text">
+                  {cs.prototypeLabel}
+                </dt>
+                <dd className="mt-1">
                   <a
                     href={study.prototypeLink.href}
                     target="_blank"
@@ -125,13 +125,9 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
                     <span>{study.prototypeLink.label}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                ) : (
-                  <span className="text-muted-text">
-                    {study.prototypeLink.note}
-                  </span>
-                )}
-              </dd>
-            </div>
+                </dd>
+              </div>
+            )}
           </dl>
         </header>
 
@@ -372,9 +368,6 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
         </CaseSection>
 
         <CaseSection number="14" title={cs.sections.s14}>
-          <div className="rounded-[2px] border border-border bg-paper-alt p-4 text-xs text-muted-text">
-            {study.outcomesAndLearnings.noteOnMetrics}
-          </div>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
               <p className="micro-label text-vermilion-ink">
