@@ -1,0 +1,24 @@
+name = "bluecanvas-contact-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://alessia-bluecanvas.github.io,http://localhost:3000"
+TO_EMAIL = "ales.raciti95@gmail.com"
+# Su piano gratuito Resend senza dominio personalizzato, onboarding@resend.dev
+# puo inviare solo all'indirizzo email con cui hai registrato l'account Resend.
+# Quando collegherai un dominio (es. bluecanvasdesign.it), cambia questo valore
+# in "Blue Canvas Design <ciao@bluecanvasdesign.it>".
+FROM_EMAIL = "Blue Canvas Design <onboarding@resend.dev>"
+
+[[ratelimits]]
+name = "CONTACT_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 5
+period = 60
+
+# Secrets da impostare via CLI (MAI in questo file):
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET_KEY   # opzionale, consigliato
