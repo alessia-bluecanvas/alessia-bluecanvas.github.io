@@ -120,14 +120,17 @@ export function OrderChaosExperiment() {
     return () => scope.revert();
   }, [ratio, reducedMotion]);
 
-  const balanceLabel =
+  const balanceKey =
     value <= 20
-      ? expCopy.balanceLabels.rigid
+      ? "rigid"
       : value <= 45
-        ? expCopy.balanceLabels.structured
+        ? "structured"
         : value <= 75
-          ? expCopy.balanceLabels.dynamic
-          : expCopy.balanceLabels.organic;
+          ? "dynamic"
+          : "organic";
+
+  const balanceLabel = expCopy.balanceLabels[balanceKey];
+  const stateNote = expCopy.stateNotes[balanceKey];
 
   return (
     <section
@@ -238,8 +241,11 @@ export function OrderChaosExperiment() {
               <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-ink md:text-3xl">
                 {expCopy.statement}
               </h3>
-              <p className="text-sm leading-relaxed text-muted-text">
-                {expCopy.controlBody}
+              <p
+                aria-live="polite"
+                className="min-h-[5.25rem] text-sm leading-relaxed text-ink"
+              >
+                {stateNote}
               </p>
             </div>
 
@@ -288,7 +294,42 @@ export function OrderChaosExperiment() {
                   </button>
                 ))}
               </div>
+
+              <p className="text-xs leading-relaxed text-muted-text">
+                {expCopy.controlBody}
+              </p>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-border pt-8">
+          <p className="micro-label text-muted-text">
+            {expCopy.referencesEyebrow}
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+            {expCopy.references.map((ref) => (
+              <article
+                key={ref.author}
+                className="flex flex-col justify-between gap-3 border border-border bg-paper-alt/50 p-5"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h4 className="font-display text-sm font-medium text-ink">
+                      {ref.author}
+                    </h4>
+                    <span className="font-mono-tech text-[11px] text-vermilion-ink">
+                      {ref.year}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 font-mono-tech text-xs italic text-muted-text">
+                    {ref.work}
+                  </p>
+                </div>
+                <p className="border-t border-border/80 pt-3 text-xs leading-relaxed text-muted-text">
+                  {ref.note}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

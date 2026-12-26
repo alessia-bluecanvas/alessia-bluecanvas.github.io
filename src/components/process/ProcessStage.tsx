@@ -21,18 +21,6 @@ export function ProcessStage({ phase }: ProcessStageProps) {
       className="grid grid-cols-1 gap-8 border-t border-border pt-8 lg:grid-cols-12"
     >
       <div className="space-y-4 lg:col-span-5">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center rounded-[2px] bg-ink px-2.5 py-1 font-mono-tech text-xs text-paper">
-            {phase.number} — {phase.title.toUpperCase()}
-          </span>
-          <span className="rounded-[2px] border border-border bg-paper-alt px-2.5 py-1 font-mono-tech text-xs text-muted-text">
-            {phase.diamond}
-          </span>
-          <span className="rounded-[2px] border border-vermilion/40 bg-vermilion/10 px-2.5 py-1 font-mono-tech text-xs text-vermilion-ink">
-            {phase.movement}
-          </span>
-        </div>
-
         <h3 className="headline-subsection text-ink">{phase.headline}</h3>
         <p className="text-base leading-relaxed text-muted-text">
           {phase.summary}

@@ -100,24 +100,30 @@ export function GenerativeStudioTile() {
       ref={containerRef}
       className="flex h-full flex-col justify-between border border-border bg-paper-alt/80 p-5 md:p-6"
     >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="micro-label text-vermilion-ink">
-            {aboutCopy.studioLabEyebrow}
-          </p>
-          <h3 className="mt-1 font-display text-lg font-medium text-ink">
-            {aboutCopy.studioLabTitle}
-          </h3>
+      <div className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="micro-label text-vermilion-ink">
+              {aboutCopy.studioLabEyebrow}
+            </p>
+            <h3 className="mt-1 font-display text-xl font-medium text-ink">
+              {aboutCopy.studioLabTitle}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSeed((s) => s + 1)}
+            aria-label={aboutCopy.studioLabButtonAria}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-[2px] border border-ink bg-paper px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-paper"
+          >
+            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{aboutCopy.studioLabButton}</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setSeed((s) => s + 1)}
-          aria-label={aboutCopy.studioLabButtonAria}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-ink bg-paper px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-paper"
-        >
-          <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{aboutCopy.studioLabButton}</span>
-        </button>
+
+        <p className="text-xs leading-relaxed text-muted-text">
+          {aboutCopy.studioLabDescription}
+        </p>
       </div>
 
       <div className="my-4 overflow-hidden rounded-[2px] border border-border bg-paper drafting-grid">
@@ -127,7 +133,7 @@ export function GenerativeStudioTile() {
           aria-label={aboutCopy.studioLabTitle}
           onPointerMove={handlePointerMove}
           onClick={() => setSeed((s) => s + 1)}
-          className="h-44 w-full cursor-pointer sm:h-48"
+          className="h-40 w-full cursor-pointer sm:h-44"
         >
           <g stroke="#D8D7D1" strokeWidth="1">
             <line className="gen-link" x1="46" y1="40" x2="232" y2="184" />

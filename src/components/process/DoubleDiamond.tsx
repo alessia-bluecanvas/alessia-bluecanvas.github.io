@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createScope, onScroll } from "animejs";
+import { animate, createScope, onScroll, svg } from "animejs";
 import { getDoubleDiamondPhases, type DiamondPhaseId } from "@/data/process";
+import { getPersonalInfo } from "@/data/personal";
 import { getSiteCopy } from "@/data/site-copy";
 import { useLocale } from "@/context/LanguageContext";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ReducedMotionFallback } from "@/components/shared/ReducedMotionFallback";
+import { GenerativeStudioTile } from "@/components/about/GenerativeStudioTile";
 import { ProcessStage } from "./ProcessStage";
 import {
   PHASE_ORDER,
@@ -14,18 +16,35 @@ import {
   startDiamondTracer,
   transitionDiamondPhase,
 } from "./ProcessTimeline";
+import { MOTION } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function DoubleDiamond() {
   const { locale } = useLocale();
-  const processCopy = getSiteCopy(locale).sections.process;
+  const siteCopy = getSiteCopy(locale);
+  const processCopy = siteCopy.sections.process;
+  const aboutCopy = siteCopy.sections.about;
+  const info = getPersonalInfo(locale);
   const phases = getDoubleDiamondPhases(locale);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const diagramRef = useRef<HTMLDivElement | null>(null);
+  const uxSvgRef = useRef<SVGSVGElement | null>(null);
+  const philosophySvgRef = useRef<SVGSVGElement | null>(null);
   const [activePhase, setActivePhase] = useState<DiamondPhaseId>("discover");
   const [userLocked, setUserLocked] = useState(false);
   const reducedMotion = useReducedMotion();
+
+  const animateMicroDraw = (svgEl: SVGSVGElement | null) => {
+    if (!svgEl || reducedMotion) return;
+    const paths = svgEl.querySelectorAll<SVGGeometryElement>(".micro-draw");
+    if (paths.length === 0) return;
+    animate(svg.createDrawable(paths), {
+      draw: ["0 0", "0 1"],
+      duration: 620,
+      ease: MOTION.easeDraw,
+    });
+  };
 
   const currentPhase =
     phases.find((p) => p.id === activePhase) ?? phases[0]!;
@@ -427,6 +446,149 @@ export function DoubleDiamond() {
 
         <div className="mt-6">
           <ProcessStage phase={currentPhase} />
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 border-t border-border pt-10 md:grid-cols-12 md:gap-6">
+          {/* UX Capabilities */}
+          <article
+            onMouseEnter={() => animateMicroDraw(uxSvgRef.current)}
+            className="flex flex-col justify-between border border-border bg-paper p-6 transition-colors duration-200 hover:border-ink md:col-span-4"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="micro-label text-vermilion-ink">
+                    {aboutCopy.uxBadge}
+                  </p>
+                  <h3 className="mt-1 font-display text-xl font-medium text-ink">
+                    {info.uxCapabilities.title}
+                  </h3>
+                </div>
+                <svg
+                  ref={uxSvgRef}
+                  viewBox="0 0 64 44"
+                  aria-hidden="true"
+                  className="h-9 w-14 shrink-0"
+                >
+                  <path
+                    className="micro-draw"
+                    d="M8 22 H26 L36 10 H56 M26 22 L36 34 H56"
+                    fill="none"
+                    stroke="#151515"
+                    strokeWidth="1.4"
+                  />
+                  <circle cx="8" cy="22" r="3" fill="#FF4D24" />
+                  <circle cx="56" cy="10" r="3" fill="#151515" />
+                  <circle cx="56" cy="34" r="3" fill="#151515" />
+                </svg>
+              </div>
+              <ul className="mt-5 space-y-2.5 border-t border-border pt-4 text-sm text-ink">
+                {info.uxCapabilities.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          {/* UI Capabilities */}
+          <article className="group flex flex-col justify-between border border-border bg-paper p-6 transition-colors duration-200 hover:border-ink md:col-span-4">
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="micro-label text-vermilion-ink">
+                    {aboutCopy.uiBadge}
+                  </p>
+                  <h3 className="mt-1 font-display text-xl font-medium text-ink">
+                    {info.uiCapabilities.title}
+                  </h3>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="font-display text-2xl font-semibold tracking-tighter text-ink transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-vermilion"
+                >
+                  Aa
+                </span>
+              </div>
+              <ul className="mt-5 space-y-2.5 border-t border-border pt-4 text-sm text-ink">
+                {info.uiCapabilities.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-vermilion"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          {/* Interactive Generative Tile */}
+          <div className="md:col-span-4">
+            <GenerativeStudioTile />
+          </div>
+
+          {/* Design Philosophy / Example */}
+          <article
+            onMouseEnter={() => animateMicroDraw(philosophySvgRef.current)}
+            className="group flex flex-col justify-between border border-border bg-paper-alt/60 p-6 transition-colors duration-200 hover:border-ink md:col-span-12 md:p-8"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <p className="micro-label text-vermilion-ink">
+                {aboutCopy.philosophyEyebrow}
+              </p>
+              <svg
+                ref={philosophySvgRef}
+                viewBox="0 0 88 52"
+                aria-hidden="true"
+                className="h-11 w-20 shrink-0"
+              >
+                <rect
+                  className="micro-draw"
+                  x="6"
+                  y="6"
+                  width="32"
+                  height="40"
+                  fill="none"
+                  stroke="#151515"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  className="micro-draw"
+                  cx="58"
+                  cy="26"
+                  r="20"
+                  fill="none"
+                  stroke="#FF4D24"
+                  strokeWidth="1.6"
+                />
+                <line
+                  className="micro-draw"
+                  x1="38"
+                  y1="26"
+                  x2="58"
+                  y2="26"
+                  stroke="#151515"
+                  strokeWidth="1.3"
+                />
+              </svg>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 items-baseline gap-4 md:grid-cols-12 md:gap-8">
+              <h3 className="font-display text-2xl font-medium leading-tight tracking-tight text-ink md:col-span-5 md:text-3xl">
+                {info.philosophy.statement}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-text md:col-span-7 md:text-base">
+                {info.philosophy.elaboration}
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

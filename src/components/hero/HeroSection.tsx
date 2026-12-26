@@ -83,11 +83,13 @@ export function HeroSection() {
             </div>
 
             <div className="border-t border-border pt-4">
-              <div className="flex items-center justify-between gap-2 pb-1.5">
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-vermilion-ink">
-                  {copy.hero.phasePrefix} {currentPhase.number} —{" "}
-                  {currentPhase.label}
-                </span>
+              <div className="mb-2 flex items-baseline justify-between gap-2">
+                <h2
+                  id="hero-phases-heading"
+                  className="font-display text-lg font-medium text-ink md:text-xl"
+                >
+                  {copy.hero.phasesHeading}
+                </h2>
                 {manualMode ? (
                   <button
                     type="button"
@@ -97,6 +99,13 @@ export function HeroSection() {
                     {copy.hero.resumeScrollSync}
                   </button>
                 ) : null}
+              </div>
+
+              <div className="pb-1.5">
+                <span className="font-mono-tech text-xs uppercase tracking-wider text-vermilion-ink">
+                  {copy.hero.phasePrefix} {currentPhase.number} —{" "}
+                  {currentPhase.label}
+                </span>
               </div>
 
               <div className="min-h-[3.25rem]">
@@ -113,7 +122,7 @@ export function HeroSection() {
 
               <div
                 role="group"
-                aria-label={copy.hero.sectionAria}
+                aria-labelledby="hero-phases-heading"
                 className="mt-3.5 grid grid-cols-3 gap-2"
               >
                 {copy.hero.phases.map((phase, idx) => {
@@ -188,9 +197,7 @@ export function HeroSection() {
                 }`}
               >
                 <span className="font-display text-sm font-medium text-ink sm:text-base">
-                  {activeStage === 2
-                    ? copy.hero.intersectionStatement
-                    : copy.hero.defaultBannerCaption}
+                  {currentPhase.bannerCaption}
                 </span>
                 <span className="font-mono-tech text-[11px] text-muted-text">
                   0{activeStage + 1} / 03
@@ -202,7 +209,7 @@ export function HeroSection() {
 
         <div className="flex items-center justify-between border-t border-border pt-4">
           <a
-            href="#about"
+            href="#process"
             className="group inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-muted-text transition-colors hover:text-ink"
           >
             <ArrowDownRight

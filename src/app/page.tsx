@@ -4,7 +4,6 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutBentoGrid } from "@/components/about/AboutBentoGrid";
 import { DoubleDiamond } from "@/components/process/DoubleDiamond";
 import { SelectedWork } from "@/components/work/SelectedWork";
-import { BehanceGallery } from "@/components/playground/BehanceGallery";
 import { OrderChaosExperiment } from "@/components/experiment/OrderChaosExperiment";
 import { ResumeSection } from "@/components/cv/ResumeSection";
 import { ContactSection } from "@/components/contact/ContactSection";
@@ -15,11 +14,10 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
-        <AboutBentoGrid />
         <DoubleDiamond />
         <SelectedWork />
-        <BehanceGallery />
         <OrderChaosExperiment />
+        <AboutBentoGrid />
         <ResumeSection />
         <ContactSection />
       </main>
