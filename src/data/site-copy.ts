@@ -4,7 +4,7 @@ const copyByLocale = {
   it: {
     locale: "it" as const,
     meta: {
-      siteUrl: "https://bluecanvasdesign.example",
+      siteUrl: "https://alessia-bluecanvas.github.io/bluecanvasdesign",
       title: "Alessia Raciti — Blue Canvas Design | UX/UI Designer",
       titleTemplate: "%s — Blue Canvas Design",
       description: "Alessia Raciti, UX/UI designer a Bergamo. Progetti per siti e app, curriculum e contatti.",
@@ -311,7 +311,7 @@ const copyByLocale = {
   en: {
     locale: "en" as const,
     meta: {
-      siteUrl: "https://bluecanvasdesign.example",
+      siteUrl: "https://alessia-bluecanvas.github.io/bluecanvasdesign",
       title: "Alessia Raciti — Blue Canvas Design | UX/UI Designer",
       titleTemplate: "%s — Blue Canvas Design",
       description: "Alessia Raciti is a UX/UI designer based in Bergamo, Italy. Explore her web and app projects, CV and contact details.",

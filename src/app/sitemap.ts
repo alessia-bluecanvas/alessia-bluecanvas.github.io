@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteCopy } from "@/data/site-copy";
 import { caseStudies } from "@/data/case-studies";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteCopy.meta.siteUrl;
   const now = new Date();
