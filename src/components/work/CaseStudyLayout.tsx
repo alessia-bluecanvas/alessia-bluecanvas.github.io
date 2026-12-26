@@ -66,13 +66,15 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
           <span>{cs.backToWork}</span>
         </Link>
 
-        <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-border bg-paper-alt p-4 text-xs text-muted-text">
-          <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-vermilion-ink"
-            aria-hidden="true"
-          />
-          <p>{cs.demoNotice}</p>
-        </div>
+        {study.isDemo ? (
+          <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-border bg-paper-alt p-4 text-xs text-muted-text">
+            <Info
+              className="mt-0.5 h-4 w-4 shrink-0 text-vermilion-ink"
+              aria-hidden="true"
+            />
+            <p>{cs.demoNotice}</p>
+          </div>
+        ) : null}
 
         <header className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-8">
@@ -110,6 +112,24 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
               </dt>
               <dd className="mt-1 font-medium text-ink">{study.duration}</dd>
             </div>
+            {study.behanceUrl ? (
+              <div className="col-span-2">
+                <dt className="font-mono-tech uppercase text-muted-text">
+                  {cs.behanceLabel}
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={study.behanceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-vermilion-ink underline underline-offset-4 transition-colors hover:text-ink"
+                  >
+                    <span>{cs.behanceCta}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            ) : null}
             {study.prototypeLink.href && (
               <div className="col-span-2">
                 <dt className="font-mono-tech uppercase text-muted-text">
@@ -403,6 +423,33 @@ export function CaseStudyLayout({ slug }: CaseStudyLayoutProps) {
             </div>
           </div>
         </CaseSection>
+
+        {study.behanceUrl ? (
+          <section className="border-t border-border py-10 md:py-12">
+            <a
+              href={study.behanceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between gap-6 border border-ink bg-ink p-6 text-paper drafting-grid-dark transition-colors hover:border-vermilion md:flex-row md:items-center md:p-8"
+            >
+              <div className="space-y-2">
+                <p className="font-mono-tech text-xs uppercase tracking-widest text-vermilion">
+                  {cs.behanceLabel}
+                </p>
+                <h2 className="font-display text-2xl font-medium tracking-tight text-paper md:text-3xl">
+                  {cs.behanceCta}
+                </h2>
+                <p className="max-w-xl text-sm text-paper/80">
+                  {cs.behanceCtaSub}
+                </p>
+              </div>
+              <span className="inline-flex min-h-12 shrink-0 items-center gap-2.5 rounded-[2px] bg-paper px-5 py-3 text-sm font-medium text-ink transition-colors group-hover:bg-vermilion group-hover:text-paper">
+                <span>{cs.behanceLabel}</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </a>
+          </section>
+        ) : null}
 
         <section
           aria-label={cs.nextProjectLabel}

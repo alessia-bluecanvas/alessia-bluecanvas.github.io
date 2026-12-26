@@ -18,7 +18,7 @@ export function ProcessStage({ phase }: ProcessStageProps) {
       role="tabpanel"
       id={`process-panel-${phase.id}`}
       aria-labelledby={`process-tab-${phase.id}`}
-      className="grid grid-cols-1 gap-8 border-t border-border pt-8 lg:grid-cols-12"
+      className="grid grid-cols-1 gap-6 border-t border-border pt-5 lg:grid-cols-12"
     >
       <div className="space-y-4 lg:col-span-5">
         <h3 className="headline-subsection text-ink">{phase.headline}</h3>

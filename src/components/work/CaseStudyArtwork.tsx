@@ -6,303 +6,323 @@ interface CaseStudyArtworkProps {
 }
 
 export function CaseStudyArtwork({ motif, title }: CaseStudyArtworkProps) {
-  if (motif === "fintech") {
+  if (motif === "chefos") {
     return (
       <svg
         viewBox="0 0 640 400"
         role="img"
-        aria-label={`${title} — Fintech mobile cash-flow visual preview`}
-        className="h-full w-full"
-      >
-        <rect width="640" height="400" fill="#ECEAE3" />
-        {/* Architectural grid lines */}
-        <line x1="0" y1="200" x2="640" y2="200" stroke="#D8D7D1" strokeWidth="1" />
-        <line x1="320" y1="0" x2="320" y2="400" stroke="#D8D7D1" strokeWidth="1" />
-        {/* Left annotation block */}
-        <text x="36" y="56" fill="#575752" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-          DEMO SPECIMEN · MOBILE FINTECH
-        </text>
-        <text x="36" y="130" fill="#151515" fontSize="42" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="-2">
-          €4,280
-        </text>
-        <text x="36" y="156" fill="#C63310" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-          SAFE TO SPEND · AFTER TAX SPLIT
-        </text>
-        {/* Allocation bar */}
-        <rect x="36" y="180" width="220" height="12" fill="#D8D7D1" />
-        <rect x="36" y="180" width="142" height="12" fill="#151515" />
-        <rect x="178" y="180" width="54" height="12" fill="#FF4D24" />
-        <text x="36" y="218" fill="#575752" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-          64% OPERATING · 25% TAX RESERVE · 11% BUFFER
-        </text>
-
-        {/* Mobile device frame on right */}
-        <g transform="translate(358 34)">
-          <rect x="0" y="0" width="212" height="332" rx="16" fill="#F4F3EE" stroke="#151515" strokeWidth="2.2" />
-          <line x1="76" y1="16" x2="136" y2="16" stroke="#151515" strokeWidth="3" strokeLinecap="round" />
-          <text x="20" y="54" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-            INVOICE CLEARED
-          </text>
-          <text x="20" y="84" fill="#151515" fontSize="24" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-            +€2,400.00
-          </text>
-          <rect x="20" y="102" width="172" height="1" fill="#D8D7D1" />
-          {/* Split preview rows */}
-          <rect x="20" y="118" width="172" height="44" rx="2" fill="#ECEAE3" stroke="#151515" strokeWidth="1" />
-          <text x="30" y="137" fill="#151515" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-            TAX RESERVE (25%)
-          </text>
-          <text x="30" y="153" fill="#C63310" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            → €600.00 RESERVED
-          </text>
-
-          <rect x="20" y="174" width="172" height="44" rx="2" fill="#F4F3EE" stroke="#D8D7D1" strokeWidth="1" />
-          <text x="30" y="193" fill="#151515" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-            SAFE TO SPEND (75%)
-          </text>
-          <text x="30" y="209" fill="#575752" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            → €1,800.00 AVAILABLE
-          </text>
-
-          <rect x="20" y="258" width="172" height="38" rx="2" fill="#151515" />
-          <text x="106" y="281" textAnchor="middle" fill="#F4F3EE" fontSize="10.5" fontFamily="var(--font-ibm-plex-mono), monospace" letterSpacing="1">
-            CONFIRM SPLIT →
-          </text>
-        </g>
-      </svg>
-    );
-  }
-
-  if (motif === "healthcare") {
-    return (
-      <svg
-        viewBox="0 0 640 400"
-        role="img"
-        aria-label={`${title} — Accessible healthcare booking preview`}
+        aria-label={`${title} — Piattaforma gestionale web e mobile per cucine professionali`}
         className="h-full w-full"
       >
         <rect width="640" height="400" fill="#151515" />
-        <g stroke="#2E2E2B" strokeWidth="1">
-          <line x1="0" y1="100" x2="640" y2="100" />
-          <line x1="0" y1="200" x2="640" y2="200" />
-          <line x1="0" y1="300" x2="640" y2="300" />
+        <g stroke="#2B2B28" strokeWidth="1">
+          <line x1="0" y1="80" x2="640" y2="80" />
+          <line x1="0" y1="160" x2="640" y2="160" />
+          <line x1="0" y1="240" x2="640" y2="240" />
+          <line x1="0" y1="320" x2="640" y2="320" />
           <line x1="160" y1="0" x2="160" y2="400" />
           <line x1="320" y1="0" x2="320" y2="400" />
           <line x1="480" y1="0" x2="480" y2="400" />
         </g>
 
-        {/* Booking flow sheet */}
-        <rect x="44" y="42" width="552" height="316" rx="3" fill="#F4F3EE" />
-        <text x="72" y="78" fill="#C63310" fontSize="10.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-          STEP 02 / 04 · EARLIEST AVAILABLE OPENINGS
-        </text>
-        <text x="72" y="110" fill="#151515" fontSize="24" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-          Select an outpatient appointment
-        </text>
-
-        {/* 3 accessible slot cards */}
-        <g transform="translate(72 134)">
-          <rect x="0" y="0" width="154" height="106" rx="2" fill="#151515" />
-          <circle cx="20" cy="24" r="5" fill="#FF4D24" />
-          <text x="34" y="28" fill="#FF4D24" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-            EARLIEST
+        {/* Left web dashboard & operations overview */}
+        <g transform="translate(32 34)">
+          <rect x="0" y="0" width="356" height="332" rx="4" fill="#F4F3EE" stroke="#151515" strokeWidth="1.5" />
+          <rect x="0" y="0" width="356" height="42" rx="4" fill="#FFFFFF" />
+          <line x1="0" y1="42" x2="356" y2="42" stroke="#D8D7D1" strokeWidth="1" />
+          <rect x="16" y="11" width="20" height="20" rx="5" fill="#1D5BFF" />
+          <text x="44" y="25" fill="#1D5BFF" fontSize="11" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="0.8">
+            CHEFOS
           </text>
-          <text x="16" y="60" fill="#F4F3EE" fontSize="16" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-            Thu · 14 May
-          </text>
-          <text x="16" y="82" fill="#D8D7D1" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            09:30 · Clinic North
+          <rect x="242" y="12" width="98" height="18" rx="9" fill="#E8F0FF" />
+          <text x="291" y="24" textAnchor="middle" fill="#1D5BFF" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace">
+            19/32 OCCUPATI
           </text>
 
-          <rect x="172" y="0" width="154" height="106" rx="2" fill="#ECEAE3" stroke="#151515" strokeWidth="1.4" />
-          <rect x="188" y="18" width="10" height="10" fill="none" stroke="#151515" strokeWidth="1.5" />
-          <text x="206" y="27" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-            OPEN
+          {/* Table map preview */}
+          <text x="16" y="66" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+            SALA · TAVOLI ATTIVI
           </text>
-          <text x="188" y="60" fill="#151515" fontSize="16" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-            Fri · 15 May
-          </text>
-          <text x="188" y="82" fill="#575752" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            11:15 · Central Wing
+          {[
+            { n: "05", busy: false },
+            { n: "06", busy: false },
+            { n: "07", busy: false },
+            { n: "08", busy: true },
+            { n: "09", busy: true },
+            { n: "10", busy: false },
+            { n: "11", busy: false },
+            { n: "12", busy: true },
+            { n: "13", busy: true },
+            { n: "14", busy: true },
+            { n: "15", busy: true },
+            { n: "16", busy: true },
+          ].map((t, idx) => {
+            const col = idx % 6;
+            const row = Math.floor(idx / 6);
+            const x = 16 + col * 55;
+            const y = 78 + row * 40;
+            return (
+              <g key={t.n}>
+                <rect
+                  x={x}
+                  y={y}
+                  width="46"
+                  height="32"
+                  rx="6"
+                  fill="#FFFFFF"
+                  stroke={t.busy ? "#1D5BFF" : "#D8D7D1"}
+                  strokeWidth={t.busy ? "1.8" : "1"}
+                />
+                <text
+                  x={x + 23}
+                  y={y + 20}
+                  textAnchor="middle"
+                  fill={t.busy ? "#1D5BFF" : "#767671"}
+                  fontSize="11"
+                  fontWeight="600"
+                  fontFamily="var(--font-space-grotesk), sans-serif"
+                >
+                  {t.n}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Operational modules strip */}
+          <line x1="16" y1="176" x2="340" y2="176" stroke="#D8D7D1" strokeWidth="1" />
+          <text x="16" y="198" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+            MODULI INTEGRATI · WEB &amp; MOBILE
           </text>
 
-          <rect x="344" y="0" width="154" height="106" rx="2" fill="#ECEAE3" stroke="#D8D7D1" strokeWidth="1.4" />
-          <rect x="360" y="18" width="10" height="10" fill="none" stroke="#151515" strokeWidth="1.5" />
-          <text x="378" y="27" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-            OPEN
+          <rect x="16" y="210" width="154" height="48" rx="4" fill="#FFFFFF" stroke="#D8D7D1" />
+          <text x="26" y="229" fill="#151515" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Camera HACCP
           </text>
-          <text x="360" y="60" fill="#151515" fontSize="16" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-            Mon · 18 May
+          <text x="26" y="246" fill="#575752" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace">
+            OCR +4.0°C · IMMUTABILE
           </text>
-          <text x="360" y="82" fill="#575752" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            14:00 · Clinic North
+
+          <rect x="184" y="210" width="156" height="48" rx="4" fill="#FFFFFF" stroke="#D8D7D1" />
+          <text x="194" y="229" fill="#151515" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Slider Ricettario
+          </text>
+          <text x="194" y="246" fill="#1D5BFF" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace">
+            150 PORZIONI · FOOD COST
+          </text>
+
+          <rect x="16" y="268" width="154" height="46" rx="4" fill="#FEF3C7" stroke="#F59E0B" strokeOpacity="0.4" />
+          <text x="26" y="287" fill="#92400E" fontSize="10" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Allergeni live
+          </text>
+          <text x="26" y="303" fill="#92400E" fontSize="8.8" fontFamily="var(--font-ibm-plex-mono), monospace">
+            Latticini · Sedano · Pesce
+          </text>
+
+          <rect x="184" y="268" width="156" height="46" rx="4" fill="#151515" />
+          <circle cx="198" cy="291" r="5" fill="#FF4D24" />
+          <text x="210" y="288" fill="#F4F3EE" fontSize="10" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Panic Button SOS
+          </text>
+          <text x="210" y="303" fill="#D8D7D1" fontSize="8.8" fontFamily="var(--font-ibm-plex-mono), monospace">
+            Alert stock + Voice-to-Task
           </text>
         </g>
 
-        {/* Bottom accessible checklist cue */}
-        <line x1="72" y1="270" x2="568" y2="270" stroke="#D8D7D1" strokeWidth="1" />
-        <rect x="72" y="292" width="16" height="16" fill="#FF4D24" />
-        <text x="100" y="304" fill="#151515" fontSize="11.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-          WCAG 2.2 AA · KEYBOARD &amp; CAREGIVER VERIFIED FLOW
-        </text>
+        {/* Right mobile phone: Comande */}
+        <g transform="translate(414 28)">
+          <rect x="0" y="0" width="194" height="344" rx="20" fill="#FFFFFF" stroke="#2B2B28" strokeWidth="3" />
+          <line x1="72" y1="14" x2="122" y2="14" stroke="#151515" strokeWidth="3" strokeLinecap="round" />
+
+          <text x="16" y="42" fill="#151515" fontSize="14" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">
+            Comande
+          </text>
+          <rect x="100" y="28" width="78" height="20" rx="10" fill="#1D5BFF" />
+          <text x="139" y="41" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontFamily="var(--font-space-grotesk), sans-serif">
+            + Aggiungi
+          </text>
+
+          {/* Filter pills */}
+          <rect x="16" y="56" width="44" height="18" rx="9" fill="#151515" />
+          <text x="38" y="68" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontFamily="var(--font-space-grotesk), sans-serif">
+            Pronte (2)
+          </text>
+          <rect x="66" y="56" width="54" height="18" rx="9" fill="#F4F3EE" stroke="#D8D7D1" />
+          <text x="93" y="68" textAnchor="middle" fill="#575752" fontSize="8" fontFamily="var(--font-space-grotesk), sans-serif">
+            In Corso (2)
+          </text>
+
+          {/* Order Card 1 */}
+          <rect x="14" y="86" width="166" height="106" rx="8" fill="#FFFFFF" stroke="#D8D7D1" />
+          <text x="24" y="106" fill="#151515" fontSize="11" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Tavolo 1
+          </text>
+          <rect x="104" y="94" width="66" height="16" rx="8" fill="#DCFCE7" />
+          <text x="137" y="105" textAnchor="middle" fill="#166534" fontSize="7.8" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Pronta al ritiro
+          </text>
+          <text x="24" y="126" fill="#151515" fontSize="9" fontFamily="var(--font-inter), sans-serif">
+            2x Filetto al Pepe Verde
+          </text>
+          <text x="24" y="142" fill="#151515" fontSize="9" fontFamily="var(--font-inter), sans-serif">
+            1x Tartare di Ricciola
+          </text>
+          <rect x="24" y="156" width="146" height="24" rx="6" fill="#1D5BFF" />
+          <text x="97" y="172" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Segna servita
+          </text>
+
+          {/* Order Card 2 */}
+          <rect x="14" y="202" width="166" height="84" rx="8" fill="#FFFFFF" stroke="#D8D7D1" />
+          <text x="24" y="222" fill="#151515" fontSize="11" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            Tavolo 12
+          </text>
+          <rect x="104" y="210" width="66" height="16" rx="8" fill="#FEF3C7" />
+          <text x="137" y="221" textAnchor="middle" fill="#92400E" fontSize="7.8" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            In preparazione
+          </text>
+          <text x="24" y="244" fill="#151515" fontSize="9" fontFamily="var(--font-inter), sans-serif">
+            2x Risotto allo Zafferano
+          </text>
+          <text x="24" y="260" fill="#575752" fontSize="8.5" fontFamily="var(--font-inter), sans-serif">
+            1x Patate Fondenti
+          </text>
+
+          {/* Bottom Tab Bar */}
+          <line x1="12" y1="302" x2="182" y2="302" stroke="#D8D7D1" strokeWidth="1" />
+          <text x="34" y="324" textAnchor="middle" fill="#767671" fontSize="8" fontFamily="var(--font-space-grotesk), sans-serif">
+            Tavoli
+          </text>
+          <text x="76" y="324" textAnchor="middle" fill="#1D5BFF" fontSize="8" fontWeight="700" fontFamily="var(--font-space-grotesk), sans-serif">
+            Comande
+          </text>
+          <text x="122" y="324" textAnchor="middle" fill="#767671" fontSize="8" fontFamily="var(--font-space-grotesk), sans-serif">
+            Ricettario
+          </text>
+          <text x="164" y="324" textAnchor="middle" fill="#767671" fontSize="8" fontFamily="var(--font-space-grotesk), sans-serif">
+            Conti
+          </text>
+        </g>
       </svg>
     );
   }
 
-  if (motif === "ecommerce") {
-    return (
-      <svg
-        viewBox="0 0 640 400"
-        role="img"
-        aria-label={`${title} — E-commerce design system token matrix preview`}
-        className="h-full w-full"
-      >
-        <rect width="640" height="400" fill="#F4F3EE" />
-        <rect x="28" y="28" width="584" height="344" fill="none" stroke="#151515" strokeWidth="1.6" />
-        <line x1="230" y1="28" x2="230" y2="372" stroke="#151515" strokeWidth="1.2" />
-        <line x1="28" y1="196" x2="612" y2="196" stroke="#151515" strokeWidth="1.2" />
-
-        {/* Quadrant 1: Typographic Scale */}
-        <text x="48" y="64" fill="#C63310" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-          TOKENS / TYPE
-        </text>
-        <text x="48" y="138" fill="#151515" fontSize="64" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="-3">
-          Aa
-        </text>
-        <text x="48" y="172" fill="#575752" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-          SPACE GROTESK · 4:5 GRID
-        </text>
-
-        {/* Quadrant 2: Swatch Tokens */}
-        <text x="252" y="64" fill="#575752" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-          SEMANTIC COLOR MATRIX
-        </text>
-        <rect x="252" y="84" width="76" height="72" fill="#151515" />
-        <rect x="342" y="84" width="76" height="72" fill="#FF4D24" />
-        <rect x="432" y="84" width="76" height="72" fill="#ECEAE3" stroke="#151515" strokeWidth="1" />
-        <rect x="522" y="84" width="68" height="72" fill="#D8D7D1" />
-        <text x="252" y="176" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
-          #151515 · #FF4D24 · #ECEAE3 · #D8D7D1
-        </text>
-
-        {/* Quadrant 3: Hairline Product Card Spec */}
-        <text x="48" y="228" fill="#575752" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-          COMPONENT / CARD
-        </text>
-        <rect x="48" y="244" width="160" height="84" fill="#ECEAE3" stroke="#151515" strokeWidth="1.2" />
-        <circle cx="128" cy="286" r="24" fill="none" stroke="#151515" strokeWidth="1.5" />
-        <line x1="48" y1="342" x2="140" y2="342" stroke="#151515" strokeWidth="2.5" />
-        <text x="208" y="346" textAnchor="end" fill="#151515" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-          €180
-        </text>
-
-        {/* Quadrant 4: Spacing & Grid Rhythm */}
-        <text x="252" y="228" fill="#575752" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-          12-COLUMN RESPONSIVE ARCHITECTURE
-        </text>
-        {Array.from({ length: 12 }, (_, idx) => (
-          <rect
-            key={idx}
-            x={252 + idx * 28}
-            y="246"
-            width="18"
-            height="98"
-            fill={idx === 2 || idx === 3 || idx === 8 ? "#FF4D24" : "#D8D7D1"}
-            fillOpacity={idx === 2 || idx === 3 || idx === 8 ? "0.8" : "0.7"}
-          />
-        ))}
-      </svg>
-    );
-  }
-
-  // dashboard
+  // connesso
   return (
     <svg
       viewBox="0 0 640 400"
       role="img"
-      aria-label={`${title} — Signal-first telemetry dashboard preview`}
+      aria-label={`${title} — App mobile per passaggi di consegne tra studenti e lavoratori`}
       className="h-full w-full"
     >
       <rect width="640" height="400" fill="#ECEAE3" />
-      <rect x="28" y="28" width="584" height="344" rx="2" fill="#F4F3EE" stroke="#151515" strokeWidth="1.8" />
-      <line x1="28" y1="68" x2="612" y2="68" stroke="#151515" strokeWidth="1.2" />
-      <text x="48" y="52" fill="#151515" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-        HELIOS OPS · EXCEPTION-FIRST TELEMETRY
-      </text>
-      <circle cx="574" cy="48" r="5" fill="#FF4D24" />
-      <text x="560" y="52" textAnchor="end" fill="#C63310" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-        2 ACTIVE BREACHES
-      </text>
+      <g stroke="#D8D7D1" strokeWidth="1">
+        <line x1="0" y1="200" x2="640" y2="200" />
+        <line x1="320" y1="0" x2="320" y2="400" />
+      </g>
 
-      {/* Left exception queue */}
-      <line x1="392" y1="68" x2="392" y2="372" stroke="#D8D7D1" strokeWidth="1.2" />
-      {[
-        { y: 92, id: "NODE-04B", val: "94.2 MW", alert: true },
-        { y: 152, id: "NODE-11A", val: "88.7 MW", alert: true },
-        { y: 212, id: "NODE-02C", val: "61.0 MW", alert: false },
-        { y: 272, id: "NODE-08F", val: "58.4 MW", alert: false },
-      ].map((row) => (
-        <g key={row.id} transform={`translate(48 ${row.y})`}>
-          <rect
-            x="0"
-            y="0"
-            width="324"
-            height="46"
-            rx="2"
-            fill={row.alert ? "#ECEAE3" : "#F4F3EE"}
-            stroke={row.alert ? "#151515" : "#D8D7D1"}
-            strokeWidth={row.alert ? "1.3" : "1"}
-          />
-          {row.alert ? (
-            <polygon points="18,15 26,30 10,30" fill="#FF4D24" />
-          ) : (
-            <circle cx="18" cy="23" r="4" fill="#767671" />
-          )}
-          <text x="38" y="27" fill="#151515" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            {row.id}
+      {/* Left handover summary block */}
+      <g transform="translate(36 44)">
+        <text x="0" y="14" fill="#C63310" fontSize="10.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+          CONNESSO · PASSAGGIO DI CONSEGNE
+        </text>
+        <text x="0" y="54" fill="#151515" fontSize="30" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="-1">
+          Assenza serena,
+        </text>
+        <text x="0" y="88" fill="#151515" fontSize="30" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif" letterSpacing="-1">
+          rientro chiaro.
+        </text>
+
+        {/* Handover flow nodes */}
+        <g transform="translate(0 120)">
+          <rect x="0" y="0" width="278" height="52" rx="3" fill="#F4F3EE" stroke="#151515" strokeWidth="1.2" />
+          <circle cx="20" cy="26" r="6" fill="#FF4D24" />
+          <text x="38" y="22" fill="#151515" fontSize="11" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            01 · Scheda assenza
           </text>
-          {/* Mini sparkline */}
-          <polyline
-            points={row.alert ? "128,32 152,29 176,28 196,12 222,16" : "128,26 152,24 176,27 196,25 222,26"}
-            fill="none"
-            stroke={row.alert ? "#FF4D24" : "#575752"}
-            strokeWidth="1.8"
-          />
-          <text x="310" y="27" textAnchor="end" fill="#151515" fontSize="11" fontFamily="var(--font-ibm-plex-mono), monospace">
-            {row.val}
+          <text x="38" y="38" fill="#575752" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+            DATE · ATTIVITÀ · LINK CONDIVISI
+          </text>
+
+          <line x1="20" y1="52" x2="20" y2="68" stroke="#151515" strokeWidth="1.4" strokeDasharray="3 3" />
+
+          <rect x="0" y="68" width="278" height="52" rx="3" fill="#F4F3EE" stroke="#151515" strokeWidth="1.2" />
+          <circle cx="20" cy="94" r="6" fill="#166534" />
+          <text x="38" y="90" fill="#151515" fontSize="11" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            02 · Presa in carico confermata
+          </text>
+          <text x="38" y="106" fill="#166534" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+            3/3 ATTIVITÀ COPERTE DAL TEAM
+          </text>
+
+          <line x1="20" y1="120" x2="20" y2="136" stroke="#151515" strokeWidth="1.4" strokeDasharray="3 3" />
+
+          <rect x="0" y="136" width="278" height="52" rx="3" fill="#151515" />
+          <circle cx="20" cy="162" r="6" fill="#F4F3EE" />
+          <text x="38" y="158" fill="#F4F3EE" fontSize="11" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+            03 · Riepilogo al rientro
+          </text>
+          <text x="38" y="174" fill="#D8D7D1" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+            COMPLETATE · NOTE · PROSSIMI PASSI
           </text>
         </g>
-      ))}
+      </g>
 
-      {/* Right contextual inspector drawer */}
-      <text x="412" y="102" fill="#C63310" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-        INSPECTOR · NODE-04B
-      </text>
-      <text x="412" y="128" fill="#151515" fontSize="18" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
-        Load threshold spike
-      </text>
-      <rect x="412" y="148" width="180" height="82" fill="#ECEAE3" stroke="#D8D7D1" />
-      {/* Normal band */}
-      <rect x="412" y="180" width="180" height="28" fill="#D8D7D1" fillOpacity="0.6" />
-      <path
-        d="M422 204 L454 198 L486 196 L516 164 L548 168 L582 174"
-        fill="none"
-        stroke="#FF4D24"
-        strokeWidth="2.2"
-      />
-      <circle cx="516" cy="164" r="4.5" fill="#151515" />
+      {/* Right mobile preview */}
+      <g transform="translate(362 32)">
+        <rect x="0" y="0" width="224" height="336" rx="18" fill="#F4F3EE" stroke="#151515" strokeWidth="2.2" />
+        <line x1="82" y1="15" x2="142" y2="15" stroke="#151515" strokeWidth="3" strokeLinecap="round" />
 
-      <line x1="412" y1="254" x2="592" y2="254" stroke="#D8D7D1" />
-      <text x="412" y="278" fill="#575752" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-        BAND: 55.0 — 72.0 MW
-      </text>
-      <text x="412" y="298" fill="#151515" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-        PEAK: 94.2 MW (+30.8%)
-      </text>
-      <rect x="412" y="320" width="180" height="32" rx="2" fill="#151515" />
-      <text x="502" y="340" textAnchor="middle" fill="#F4F3EE" fontSize="10" fontFamily="var(--font-ibm-plex-mono), monospace">
-        LOG SHIFT MITIGATION
-      </text>
+        <text x="20" y="46" fill="#C63310" fontSize="9" fontFamily="var(--font-ibm-plex-mono), monospace">
+          ASSENZA · 12 – 16 MAG
+        </text>
+        <text x="20" y="70" fill="#151515" fontSize="18" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+          Passaggio attivo
+        </text>
+
+        {/* Task card 1 */}
+        <rect x="18" y="88" width="188" height="68" rx="4" fill="#FFFFFF" stroke="#151515" strokeWidth="1.2" />
+        <text x="28" y="108" fill="#151515" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+          Slide consegna progetto
+        </text>
+        <rect x="28" y="118" width="84" height="16" rx="8" fill="#DCFCE7" />
+        <text x="70" y="129" textAnchor="middle" fill="#166534" fontSize="8" fontWeight="600" fontFamily="var(--font-ibm-plex-mono), monospace">
+          IN CARICO · MARCO
+        </text>
+        <text x="28" y="147" fill="#575752" fontSize="8.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+          Scadenza: Gio 14:00 · 2 allegati
+        </text>
+
+        {/* Task card 2 */}
+        <rect x="18" y="166" width="188" height="68" rx="4" fill="#FFFFFF" stroke="#D8D7D1" strokeWidth="1.2" />
+        <text x="28" y="186" fill="#151515" fontSize="10.5" fontWeight="600" fontFamily="var(--font-space-grotesk), sans-serif">
+          Appunti modulo UX
+        </text>
+        <rect x="28" y="196" width="82" height="16" rx="8" fill="#DCFCE7" />
+        <text x="69" y="207" textAnchor="middle" fill="#166534" fontSize="8" fontWeight="600" fontFamily="var(--font-ibm-plex-mono), monospace">
+          IN CARICO · SARA
+        </text>
+        <text x="28" y="225" fill="#575752" fontSize="8.5" fontFamily="var(--font-ibm-plex-mono), monospace">
+          Note condivise · Aggiornato
+        </text>
+
+        {/* Return digest button */}
+        <rect x="18" y="254" width="188" height="36" rx="3" fill="#151515" />
+        <text x="112" y="276" textAnchor="middle" fill="#F4F3EE" fontSize="9.5" fontFamily="var(--font-ibm-plex-mono), monospace" letterSpacing="0.8">
+          APRI RIEPILOGO RIENTRO →
+        </text>
+
+        {/* Bottom nav */}
+        <line x1="18" y1="306" x2="206" y2="306" stroke="#D8D7D1" strokeWidth="1" />
+        <text x="50" y="323" textAnchor="middle" fill="#C63310" fontSize="8" fontWeight="600" fontFamily="var(--font-ibm-plex-mono), monospace">
+          Assenze
+        </text>
+        <text x="112" y="323" textAnchor="middle" fill="#767671" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
+          In carico
+        </text>
+        <text x="174" y="323" textAnchor="middle" fill="#767671" fontSize="8" fontFamily="var(--font-ibm-plex-mono), monospace">
+          Rientro
+        </text>
+      </g>
     </svg>
   );
 }

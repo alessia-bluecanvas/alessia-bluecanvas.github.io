@@ -20,6 +20,12 @@ const cvByLocale = {
         degree: "Master in UX/UI Design",
         institution: "Boolean Careers",
       },
+      {
+        id: "unifi-archaeology",
+        period: "2018–2021",
+        degree: "Laurea Triennale in Archeologia",
+        institution: "Università degli Studi di Firenze",
+      },
     ],
   },
   en: {
@@ -40,6 +46,12 @@ const cvByLocale = {
         period: "June – December 2026",
         degree: "Master in UX/UI Design",
         institution: "Boolean Careers",
+      },
+      {
+        id: "unifi-archaeology",
+        period: "2018–2021",
+        degree: "Bachelor’s Degree in Archaeology",
+        institution: "University of Florence",
       },
     ],
   },

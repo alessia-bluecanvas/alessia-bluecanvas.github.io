@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, createScope, onScroll, svg } from "animejs";
+import { animate, createScope, svg } from "animejs";
 import { getDoubleDiamondPhases, type DiamondPhaseId } from "@/data/process";
 import { getPersonalInfo } from "@/data/personal";
 import { getSiteCopy } from "@/data/site-copy";
@@ -28,11 +28,11 @@ export function DoubleDiamond() {
   const phases = getDoubleDiamondPhases(locale);
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const runwayRef = useRef<HTMLDivElement | null>(null);
   const diagramRef = useRef<HTMLDivElement | null>(null);
   const uxSvgRef = useRef<SVGSVGElement | null>(null);
   const philosophySvgRef = useRef<SVGSVGElement | null>(null);
   const [activePhase, setActivePhase] = useState<DiamondPhaseId>("discover");
-  const [userLocked, setUserLocked] = useState(false);
   const reducedMotion = useReducedMotion();
 
   const animateMicroDraw = (svgEl: SVGSVGElement | null) => {
@@ -46,13 +46,13 @@ export function DoubleDiamond() {
     });
   };
 
+  const currentPhaseIndex = Math.max(0, PHASE_ORDER.indexOf(activePhase));
   const currentPhase =
     phases.find((p) => p.id === activePhase) ?? phases[0]!;
 
   useEffect(() => {
-    const section = sectionRef.current;
     const diagram = diagramRef.current;
-    if (!section || !diagram || reducedMotion) return;
+    if (!diagram || reducedMotion) return;
 
     const scope = createScope({ root: diagram });
     let entryObserver: IntersectionObserver | null = null;
@@ -80,7 +80,7 @@ export function DoubleDiamond() {
         },
         { threshold: 0.15 }
       );
-      entryObserver.observe(section);
+      entryObserver.observe(diagram);
     });
 
     return () => {
@@ -89,30 +89,53 @@ export function DoubleDiamond() {
     };
   }, [reducedMotion]);
 
+  // Desktop sticky scroll-driven progression across the 4 Double Diamond phases
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || reducedMotion || userLocked) return;
+    const runway = runwayRef.current;
+    if (!runway || reducedMotion) return;
 
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (!isDesktop) return;
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    let rafId: number | null = null;
 
-    const scrollSync = onScroll({
-      target: section,
-      enter: "bottom-=120 top",
-      leave: "top+=120 bottom",
-      onUpdate: (self) => {
-        const idx = Math.min(3, Math.max(0, Math.floor(self.progress * 4)));
-        const next = PHASE_ORDER[idx];
-        if (next) {
-          setActivePhase((prev) => (prev === next ? prev : next));
-        }
-      },
-    });
+    const syncFromScroll = () => {
+      rafId = null;
+      if (!mediaQuery.matches) return;
+
+      const stickyTop = 64; // navbar height (top-16)
+      const rect = runway.getBoundingClientRect();
+      const scrollable = runway.offsetHeight - (window.innerHeight - stickyTop);
+      if (scrollable <= 0) return;
+
+      const scrolled = stickyTop - rect.top;
+      const progress = Math.min(1, Math.max(0, scrolled / scrollable));
+      const idx = Math.min(
+        PHASE_ORDER.length - 1,
+        Math.floor(progress * PHASE_ORDER.length)
+      );
+      const next = PHASE_ORDER[idx];
+      if (next) {
+        setActivePhase((prev) => (prev === next ? prev : next));
+      }
+    };
+
+    const scheduleSync = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(syncFromScroll);
+      }
+    };
+
+    syncFromScroll();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
 
     return () => {
-      scrollSync.revert();
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
-  }, [reducedMotion, userLocked]);
+  }, [reducedMotion]);
 
   useEffect(() => {
     const diagram = diagramRef.current;
@@ -121,8 +144,28 @@ export function DoubleDiamond() {
   }, [activePhase, reducedMotion]);
 
   const handleSelectPhase = (phase: DiamondPhaseId) => {
-    setUserLocked(true);
     setActivePhase(phase);
+
+    const runway = runwayRef.current;
+    if (
+      !runway ||
+      reducedMotion ||
+      !window.matchMedia("(min-width: 1024px)").matches
+    ) {
+      return;
+    }
+
+    const idx = PHASE_ORDER.indexOf(phase);
+    if (idx === -1) return;
+
+    const stickyTop = 64;
+    const scrollable = runway.offsetHeight - (window.innerHeight - stickyTop);
+    if (scrollable <= 0) return;
+
+    const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+    const targetY =
+      runwayTop - stickyTop + ((idx + 0.35) / PHASE_ORDER.length) * scrollable;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
   const handleTabKeyDown = (
@@ -157,70 +200,79 @@ export function DoubleDiamond() {
           intro={processCopy.intro}
         />
 
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="tablist"
-            aria-label={processCopy.tablistAria}
-            className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4 lg:w-auto lg:min-w-[600px]"
-          >
-            {phases.map((phase, idx) => {
-              const isSelected = activePhase === phase.id;
-              return (
-                <button
-                  key={phase.id}
-                  id={`process-tab-${phase.id}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={isSelected}
-                  aria-controls={`process-panel-${phase.id}`}
-                  onClick={() => handleSelectPhase(phase.id)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`min-h-12 rounded-[2px] border px-3.5 py-2.5 text-left transition-colors duration-200 ${
-                    isSelected
-                      ? "border-ink bg-ink text-paper"
-                      : "border-border bg-paper text-ink hover:border-ink"
-                  }`}
-                >
-                  <span
-                    className={`block font-mono-tech text-[11px] ${
-                      isSelected ? "text-vermilion" : "text-vermilion-ink"
-                    }`}
-                  >
-                    {phase.number} · {phase.movement.toUpperCase()}
-                  </span>
-                  <span className="mt-0.5 block font-display text-sm font-medium">
-                    {phase.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-3">
-            {userLocked ? (
-              <button
-                type="button"
-                onClick={() => setUserLocked(false)}
-                className="hidden font-mono-tech text-xs text-muted-text underline decoration-border underline-offset-4 hover:text-vermilion-ink lg:inline-block"
+        <div ref={runwayRef} className="lg:relative lg:min-h-[320vh]">
+          <div className="lg:sticky lg:top-16 lg:flex lg:min-h-[calc(100dvh-4rem)] lg:flex-col lg:justify-center lg:py-4">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+              <div
+                role="tablist"
+                aria-label={processCopy.tablistAria}
+                className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4 lg:w-auto lg:min-w-[600px]"
               >
-                {processCopy.resumeScrollSync}
-              </button>
-            ) : null}
-            <ReducedMotionFallback label={processCopy.reducedMotionHint} />
-          </div>
-        </div>
+                {phases.map((phase, idx) => {
+                  const isSelected = activePhase === phase.id;
+                  return (
+                    <button
+                      key={phase.id}
+                      id={`process-tab-${phase.id}`}
+                      role="tab"
+                      type="button"
+                      aria-selected={isSelected}
+                      aria-controls={`process-panel-${phase.id}`}
+                      onClick={() => handleSelectPhase(phase.id)}
+                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                      className={`min-h-12 rounded-[2px] border px-3.5 py-2 text-left transition-colors duration-200 ${
+                        isSelected
+                          ? "border-ink bg-ink text-paper"
+                          : "border-border bg-paper text-ink hover:border-ink"
+                      }`}
+                    >
+                      <span
+                        className={`block font-mono-tech text-[11px] ${
+                          isSelected ? "text-vermilion" : "text-vermilion-ink"
+                        }`}
+                      >
+                        {phase.number} · {phase.movement.toUpperCase()}
+                      </span>
+                      <span className="mt-0.5 block font-display text-sm font-medium">
+                        {phase.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
 
-        <div
-          ref={diagramRef}
-          className="relative rounded-[2px] border border-border bg-paper-alt/70 p-4 drafting-grid md:p-6"
-        >
-          <div className="hidden md:block">
-            <svg
-              viewBox="0 0 960 420"
-              role="img"
-              aria-label={processCopy.tablistAria}
-              className="h-auto w-full select-none"
+              <div className="flex items-center gap-3">
+                <div
+                  aria-hidden="true"
+                  className="hidden items-center gap-2 font-mono-tech text-[11px] text-muted-text lg:flex"
+                >
+                  <span>0{currentPhaseIndex + 1} / 04</span>
+                  <span className="inline-flex gap-1">
+                    {PHASE_ORDER.map((phaseId) => (
+                      <span
+                        key={phaseId}
+                        className={`h-1.5 w-5 rounded-[1px] transition-colors ${
+                          activePhase === phaseId ? "bg-vermilion" : "bg-border"
+                        }`}
+                      />
+                    ))}
+                  </span>
+                </div>
+                <ReducedMotionFallback label={processCopy.reducedMotionHint} />
+              </div>
+            </div>
+
+            <div
+              ref={diagramRef}
+              className="relative rounded-[2px] border border-border bg-paper-alt/70 p-4 drafting-grid md:p-5"
             >
+              <div className="hidden md:block">
+                <svg
+                  viewBox="0 0 960 420"
+                  role="img"
+                  aria-label={processCopy.tablistAria}
+                  className="mx-auto h-auto w-full select-none lg:max-h-[34vh]"
+                >
               <defs>
                 <path
                   id="dd-morph-target-discover"
@@ -444,8 +496,10 @@ export function DoubleDiamond() {
           </p>
         </div>
 
-        <div className="mt-6">
-          <ProcessStage phase={currentPhase} />
+            <div className="mt-4">
+              <ProcessStage phase={currentPhase} />
+            </div>
+          </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 border-t border-border pt-10 md:grid-cols-12 md:gap-6">

@@ -30,7 +30,7 @@ const personalInfoByLocale = {
         "Se sbaglio l’indirizzo al momento dell’acquisto, voglio poterlo correggere senza ricominciare da capo. Quando disegno un modulo, progetto anche questi passaggi.",
     },
     personalNote:
-      "Mi sono trasferita da Firenze a Bergamo. Qui ho incontrato l’amore della mia vita e ho finalmente potuto dedicarmi al design.",
+      "Mi sono trasferita da Firenze a Bergamo. Qui ho conosciuto una persona capace di riconoscere e amplificare le mie capacità, dandomi la spinta per dedicarmi al design.",
     uxCapabilities: {
       title: "Ricerca e percorsi",
       items: [
@@ -79,7 +79,7 @@ const personalInfoByLocale = {
         "If I spot a mistake in my address at checkout, I want to fix it without starting over. When I design a form, I plan for those moments too.",
     },
     personalNote:
-      "I moved from Florence to Bergamo, where I met the love of my life and finally got the chance to turn my passion for design into a career.",
+      "I moved from Florence to Bergamo, where I met someone able to recognize and amplify my abilities, giving me the push to pursue design.",
     uxCapabilities: {
       title: "User research and flows",
       items: [

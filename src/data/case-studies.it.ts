@@ -1,1107 +1,638 @@
 import type { CaseStudy } from "./case-studies";
+import { chefOS } from "./behance";
 
 export const caseStudiesIt: CaseStudy[] = [
   {
-    slug: "fintech-mobile-experience",
+    slug: "chef-os",
     number: "01",
-    title: "Vela Pay",
-    subtitle: "Quanto posso spendere dopo aver pagato le tasse?",
-    category: "App per freelance",
+    title: "Chef OS",
+    subtitle:
+      "Piattaforma gestionale web e mobile responsive per unificare tutti i processi operativi di una cucina professionale.",
+    category: "Gestionale cucina e sala · Web & Mobile",
     year: "2026",
-    role: "Lead UX/UI Designer",
-    duration: "8 settimane",
-    isDemo: true,
-    problemSummary: "Per chi lavora in proprio, il saldo del conto comprende anche i soldi da mettere da parte per le tasse.",
+    role: "UX/UI Designer",
+    duration: "6 mesi (Lug – Dic)",
+    isDemo: false,
+    behanceUrl: chefOS.href,
+    problemSummary:
+      "In cucina comande, food cost, HACCP e passaggi di consegne restano frammentati tra carta, Excel e WhatsApp, spezzando il ritmo durante il servizio.",
     cardSpan: "wide",
-    accentTone: "#FF4D24",
-    coverMotif: "fintech",
+    accentTone: "#1D5BFF",
+    coverMotif: "chefos",
     prototypeLink: {
-      label: "Prototipo Figma interattivo",
+      label: "Presentazione su Behance",
       href: null,
     },
     overview: {
-      summary: "Quando arriva un pagamento, Vela Pay mostra quanto accantonare e quanto resta disponibile.",
+      summary:
+        "Chef OS unifica sala, cucina, magazzino e amministrazione in un unico flusso digitale web e mobile: semplifica la gestione quotidiana, automatizza i calcoli, adatta l’interfaccia ai diversi ruoli e garantisce tracciabilità HACCP.",
       deliverables: [
-        "Sintesi interviste qualitative",
-        "Modello mentale cash-flow & IA",
-        "Wireframe mobile end-to-end",
-        "UI kit mobile accessibile & design token",
+        "Sintesi ricerca qualitativa (interviste online) e quantitativa (survey)",
+        "User Journey per fascia oraria, How Might We e User Flow per ruoli",
+        "Definizione MVP per Sala, Cucina, Magazzino e Amministrazione",
+        "Interfacce responsive Web & Mobile e componenti UI",
       ],
-      teamContext: "Progetto individuale per smartphone.",
+      teamContext:
+        "Progetto completo end-to-end (Luglio – Dicembre): Psychology of UX Research, Ideation & Lean UX, User Interface.",
     },
     contextAndChallenge: {
-      narrative: "Il saldo cambia a ogni incasso. Tasse e spese fisse, invece, scadono in momenti diversi.",
+      narrative:
+        "Progettare l’esperienza utente e l’interfaccia di una piattaforma gestionale sia web che mobile, responsive, capace di unificare e semplificare tutti i processi operativi di una cucina professionale in un unico flusso integrato.",
       constraints: [
-        "Leggibilità immediata mobile-first su viewport da 375 px senza nascondere cifre critiche",
-        "Rigorosa conformità WCAG 2.2 AA per cifre tabellari e indicatori di stato",
-        "Ridurre il gergo finanziario ansiogeno mantenendo precisione contabile",
+        "Interfaccia a prova di 'mani unte' e cali di Wi-Fi durante il servizio",
+        "Curva di apprendimento quasi nulla (immediata quanto WhatsApp) per ridurre errori e tempi",
+        "Esperienza adattata ai diversi ruoli: Amministratore e Operatore (Sala, Cucina, Magazzino)",
+        "Tracciabilità e conformità HACCP sicura senza appesantire il lavoro quotidiano",
       ],
     },
     myRole: {
-      summary: "Il progetto copre la ricerca, la struttura della schermata iniziale e i test sul prototipo.",
+      summary:
+        "Ho seguito l’intero processo di design: dalla ricerca qualitativa e quantitativa all’architettura per ruoli, fino alle schermate web e mobile.",
       responsibilities: [
-        "Strutturare le domande di ricerca attorno ad abitudini finanziarie e trigger emotivi",
-        "Mappare i flussi chiave: incasso fattura, ripartizione fiscale e controllo autonomia mensile",
-        "Progettare card modulari, cifre tabellari e stati di conferma sicuri",
-        "Condurre walkthrough iterativi da schizzo a prototipo per verificare la comprensione",
+        "Condurre interviste qualitative online e una survey quantitativa sui flussi operativi in cucina",
+        "Mappare la User Journey reale lungo l’intero turno: dal Pre-Servizio (16:00) alla Chiusura (23:30)",
+        "Definire lo User Flow diviso per ruolo (Amministratore e Operatore) e la Modalità Servizio",
+        "Progettare il Mobile Flow per il servizio in sala (Tavoli, Comande, Ricettario e Allergeni) e la vista web per gli ordini fornitori",
       ],
     },
     research: {
-      approach: "Il confronto parte da due abitudini diffuse, tenere un foglio di calcolo e spostare i risparmi su un secondo conto.",
+      approach:
+        "La ricerca ha combinato interviste qualitative online e una survey quantitativa per fotografare gli strumenti realmente usati ogni giorno e individuare dove nascono stress, errori e perdite di tempo.",
       methods: [
-        "Interviste contestuali",
-        "Analisi di fogli di calcolo esistenti",
-        "Benchmarking UX competitivo",
-        "Audit euristico dei task flow",
+        "Interviste qualitative online",
+        "Survey quantitativa",
+        "Analisi strumenti e touchpoint",
+        "Mappatura del turno operativo",
       ],
       findings: [
         {
           code: "R-01",
           observation:
-            "Gli utenti calcolano mentalmente due saldi ogni volta che aprono la banca: il saldo totale e i soldi 'davvero' spendibili.",
-          source: "Pattern da walkthrough comportamentale",
+            "Chat interne, appunti cartacei e fogli di calcolo coprono la maggior parte dell’operatività quotidiana: il gestionale esiste, ma la digitalizzazione reale dei processi è ancora lontana.",
+          source: "Interviste qualitative",
         },
         {
           code: "R-02",
           observation:
-            "I trasferimenti percentuali manuali vengono rimandati nelle settimane intense, accumulando stress a fine trimestre.",
-          source: "Log degli attriti di routine",
+            "La maggior parte degli operatori ricalcola ancora il food cost a mano e quasi metà del campione teme i controlli HACCP pur dedicandovi meno di un’ora a settimana: il problema non è il tempo, è il controllo.",
+          source: "Survey quantitativa",
         },
         {
           code: "R-03",
           observation:
-            "I grafici a linee densi su schermi piccoli vengono saltati in favore di indicazioni testuali chiare sui mesi di autonomia.",
-          source: "Verifica di comprensione",
+            "La gestione degli ordini fornitori è una priorità assoluta, ma l’assenza di uno strumento integrato spezza il passaggio di informazioni tra sala, cucina e direzione.",
+          source: "Survey e interviste",
         },
       ],
     },
     keyInsights: [
       {
-        id: "ins-01",
-        tag: "Modello Mentale",
-        title: "Un solo saldo principale crea falsa sicurezza",
+        id: "chef-ins-01",
+        tag: "Controllo HACCP",
+        title: "Il timore dei controlli nasce dalla mancanza di tracciabilità",
         finding:
-          "Mostrare i fondi totali prima di sottrarre gli impegni fiscali costringe a continui calcoli mentali.",
+          "Anche dedicando meno di un’ora a settimana ai registri HACCP, moduli cartacei compilati a fine turno o smarriti generano ansia costante.",
         implication:
-          "Elevare 'Disponibile da spendere' come cifra primaria, con le riserve visibili subito sotto.",
+          "Introdurre Camera HACCP: un task obbligatorio con fotocamera che registra data, ora, operatore e temperatura OCR in modo immutabile.",
       },
       {
-        id: "ins-02",
-        tag: "Fiducia nell'Automazione",
-        title: "L'automazione richiede anteprime trasparenti",
+        id: "chef-ins-02",
+        tag: "Frammentazione",
+        title: "Carta e WhatsApp interrompono il flusso durante il servizio",
         finding:
-          "Gli utenti desiderano ripartizioni fiscali automatiche, ma diffidano di regole opache che spostano denaro in silenzio.",
+          "Urla verso il pass per ingredienti esauriti e consegne affidate a vocali misti a chat personali causano piatti bloccati e informazioni perse.",
         implication:
-          "Offrire una scheda di anteprima one-tap con percentuali modificabili prima che i fondi vengano accantonati.",
+          "Inserire un Panic Button (SOS) per bloccare subito le varianti in sala e Voice-to-Task per trasformare la dettatura di chiusura in task del turno successivo.",
       },
       {
-        id: "ins-03",
-        tag: "Calma Visiva",
-        title: "I badge di allarme rossi amplificano l'ansia economica",
+        id: "chef-ins-03",
+        tag: "Ruoli & Contesto",
+        title: "Amministratore e operatore hanno bisogni opposti",
         finding:
-          "Segnali aggressivi su normali oscillazioni di cassa spingono gli utenti a evitare di aprire l'app.",
+          "Una sola dashboard sovraccarica rallenta chi è in sala o ai fornelli e non risolve la gestione amministrativa degli ordini fornitori.",
         implication:
-          "Riservare l'accento vermiglio alle scadenze realmente urgenti; usare gerarchia monocromatica neutra per la pianificazione.",
+          "Separare l’accesso per ruolo: Dashboard Generale per l’Amministratore e Dashboard Operatore (Sala, Cucina, Magazzino) con Modalità Servizio dedicata.",
       },
     ],
     problemDefinition: {
       statement:
-        "I freelance hanno bisogno di un modo trasparente e immediato per distinguere il reddito spendibile dagli accantonamenti fiscali e di studio nel momento stesso in cui ricevono un pagamento.",
+        "Chi coordina la cucina ha bisogno di centralizzare la gestione di HACCP, food cost e scadenze in un unico flusso operativo, perché l’attuale frammentazione tra carta, WhatsApp e procedure manuali spezza la sequenza operativa, causando frustrazione e perdita di concentrazione e tempo.",
       howMightWe: [
-        "Come rendere inequivocabile il saldo 'davvero spendibile' entro due secondi dall'apertura dell'app?",
-        "Come automatizzare l'accantonamento fiscale mantenendo pieno controllo umano?",
-        "Come visualizzare l'autonomia finanziaria variabile senza sovraccaricare gli schermi mobile?",
+        "Come potremmo aiutare sala e cucina a mantenere una visione condivisa delle richieste e del loro stato di avanzamento, azzerando la necessità di continui chiarimenti e interruzioni verbali durante il servizio?",
+        "Come potremmo rendere fluidi, comprensibili e tracciabili i passaggi di lavoro tra chi rileva un problema, chi decide e chi lo esegue, superando la paura del management di delegare i task burocratici per paura di errori?",
+        "Come potremmo progettare un’interfaccia a prova di 'mani unte' e cali di Wi-Fi (superando i fogli appesi ai frighi), garantendo una curva di apprendimento nulla come WhatsApp per far circolare le informazioni operative?",
+        "Come potremmo ridurre il lavoro manuale e ripetitivo necessario per aggiornare e distribuire un menù (sostituendo l’estrema flessibilità di Excel) e ottimizzare contemporaneamente i calcoli per le preparazioni massive mattutine?",
       ],
     },
     userJourney: [
       {
-        stage: "01. Fattura pagata",
-        userAction: "Riceve la notifica bancaria per un pagamento cliente.",
-        painPoint: "Incertezza su quanto mettere da parte per le imposte.",
+        stage: "01. Pre-Servizio (16:00)",
+        userAction:
+          "Ricalcolo dosi per la linea (es. 150 porzioni di Crema Pasticcera) con calcolatrice, ricettario cartaceo e fogli volanti.",
+        painPoint:
+          "Lentezza e rischio di errori matematici fatali per il food cost.",
         opportunity:
-          "Attivare un'anteprima immediata di ripartizione dalla notifica stessa.",
+          "Slider Ricettario: ricalcolo istantaneo muovendo un singolo cursore con aggiornamento immediato della lista.",
       },
       {
-        stage: "02. Ripartizione",
-        userAction: "Controlla le quote automatiche per tasse, risparmi e costi.",
-        painPoint: "I bonifici interni tradizionali richiedono oltre 6 tocchi ripetitivi.",
+        stage: "02. Ispezione (18:00)",
+        userAction:
+          "Registrazione temperature delle celle frigorifere su modulo HACCP cartaceo, spesso compilato di fretta a fine turno.",
+        painPoint:
+          "Dati dimenticati o imprecisi e rischio di perdita del foglio.",
         opportunity:
-          "Confermare o ritoccare le percentuali con un singolo gesto reversibile.",
+          "Camera HACCP: task obbligatorio con fotocamera che appone data, ora, nome operatore e temperatura OCR in modo immutabile.",
       },
       {
-        stage: "03. Spesa quotidiana",
-        userAction: "Verifica il budget prima di un acquisto.",
-        painPoint: "Il saldo totale sovrastima il reale potere d'acquisto.",
+        stage: "03. Servizio (21:00)",
+        userAction:
+          "Rottura di stock durante il picco (es. guanciale esaurito) gestita con urla verso il pass e ricerca del Maître.",
+        painPoint:
+          "Piatti bloccati, disallineamento e stress dei camerieri che continuano a prendere ordini non disponibili.",
         opportunity:
-          "Mostrare 'Disponibile da spendere' in primo piano con chiarezza tabellare.",
+          "Panic Button (SOS): tasto rosso rapido che disabilita le varianti in sala e invia un alert alla bacheca avvisi e alla direzione.",
       },
       {
-        stage: "04. Trimestre fiscale",
-        userAction: "Prepara il versamento trimestrale per il commercialista.",
-        painPoint: "Rincorrere PDF e movimenti mescolati con spese personali.",
+        stage: "04. Chiusura (23:30)",
+        userAction:
+          "Passaggio di consegne per il turno successivo tramite vocali o messaggi sul gruppo WhatsApp.",
+        painPoint:
+          "Informazioni operative perse nel flusso della chat tra turni e messaggi personali.",
         opportunity:
-          "Esportare un riepilogo pulito con liquidità già accantonata.",
+          "Voice To Task: dettatura vocale trascritta dall’AI che diventa un task obbligatorio nella Home del turno montante.",
       },
     ],
     ideation: {
-      summary: "Tra tre versioni della schermata iniziale, quella scelta mostra prima la cifra disponibile e poi le riserve.",
+      summary:
+        "L’architettura nasce intorno a uno User Flow diviso per ruolo (Amministratore vs. Operatore) e a una Modalità Servizio essenziale per i momenti di picco.",
       explorations: [
         {
-          label: "Direzione A — Dashboard con grafici ad anello",
+          label: "Direzione A — Dashboard unica per tutto lo staff",
           decision: "Discarded",
           rationale:
-            "I donut chart appesantivano lo schermo e rallentavano il confronto tra importi precisi su mobile.",
+            "Troppo densa durante il servizio mobile: mescolare amministrazione, magazzino e comande rallentava la sala.",
         },
         {
-          label: "Direzione B — Registro ripartito a livelli",
+          label: "Direzione B — Flusso per ruoli + Modalità Servizio",
           decision: "Selected",
           rationale:
-            "Una barra proporzionale orizzontale con cifre tabellari comunicava subito Disponibile vs. Riservato.",
+            "Distingue Onboarding/Dashboard Generale (Amministratore) da Dashboard Operatore (Sala, Cucina, Magazzino) con ingresso rapido in Modalità Servizio.",
         },
         {
-          label: "Direzione C — Feed conversazionale",
+          label: "Direzione C — Ricettario e allergeni sempre accessibili",
           decision: "Merged",
           rationale:
-            "Integrato il linguaggio naturale sull'autonomia ('3,4 mesi coperti') nell'header strutturato della Direzione B.",
+            "Inserito direttamente nella barra inferiore del flusso mobile (Tavoli, Comande, Ricettario, Conti) per rispondere al cliente al tavolo.",
         },
       ],
     },
     wireframes: {
-      summary: "Una sola schermata di conferma riunisce i sei passaggi iniziali.",
+      summary:
+        "Il passaggio dai vecchi strumenti (carta, calcolatrice, Excel, WhatsApp) al flusso integrato di Chef OS riduce passaggi manuali e interruzioni verbali.",
       comparison: {
-        title: "Flusso di incasso e accantonamento fiscale",
-        beforeLabel: "Prima — Pattern bancario frammentato",
-        afterLabel: "Dopo — Scheda unificata di anteprima ripartizione",
+        title: "Prima e dopo — Gestione integrata di sala e cucina",
+        beforeLabel: "Operatività frammentata (Prima)",
+        afterLabel: "Flusso integrato Chef OS (Dopo)",
         beforePoints: [
-          "Un unico saldo aggregato nasconde le passività fiscali",
-          "Richiede calcolatrice esterna per determinare le percentuali",
-          "Trasferimenti manuali separati verso sottoconti secondari",
+          "Calcolatrice e ricettari cartacei per dosi e food cost",
+          "Moduli HACCP su carta compilati a fine turno o persi",
+          "Urla al pass per rotture di stock e consegne su WhatsApp",
         ],
         afterPoints: [
-          "Disponibile da spendere in primo piano con totale secondario sotto",
-          "Ripartizione proporzionale pre-calcolata modificabile con stepper tattili",
-          "Conferma in un solo passaggio con cronologia completa e annullamento",
+          "Slider Ricettario istantaneo e ordini fornitori collegati su web",
+          "Camera HACCP obbligatoria con data, operatore e OCR immutabili",
+          "Mappa Tavoli/Comande live, Panic Button SOS e Voice To Task",
         ],
         rationale:
-          "Spostare il calcolo nel momento dell'incasso previene accumuli di debito senza togliere controllo all'utente.",
+          "Collegare dati e moduli in tempo reale permette a sala, cucina e direzione di lavorare sulla stessa fonte di verità.",
       },
     },
     visualDesign: {
-      summary: "Le cifre hanno la stessa larghezza, così gli importi si possono confrontare in colonna.",
+      summary:
+        "Un’interfaccia chiara e ad alto contrasto pensata per essere letta in un colpo d’occhio in sala e in cucina: blu primario per le azioni chiave, badge di stato immediati e aree cliccabili ampie.",
       principles: [
-        "Cifre tabellari (`font-variant-numeric: tabular-nums`) su ogni saldo e riga movimento",
-        "Contrasto tipografico netto tra stati Spendibile, Riservato e In attesa",
-        "Target touch generosi da 48 px per tutti i controlli di ripartizione e conferma",
-      ],
-      mockupType: "mobile",
-      screenLabels: [
-        "Home Disponibile da spendere",
-        "Ripartizione istantanea fattura",
-        "Panoramica autonomia trimestrale",
-      ],
-    },
-    designSystem: {
-      summary: "Colori e stili numerici sono condivisi tra schede, finestre e messaggi.",
-      tokens: [
-        { name: "--surface-paper", value: "#F4F3EE", usage: "Sfondo mobile primario", swatch: "#F4F3EE" },
-        { name: "--ink-primary", value: "#151515", usage: "Saldi, titoli, azioni chiave", swatch: "#151515" },
-        { name: "--ink-muted", value: "#595954", usage: "Etichette secondarie & date", swatch: "#595954" },
-        { name: "--accent-action", value: "#FF4D24", usage: "Indicatore ripartizione attiva", swatch: "#FF4D24" },
-      ],
-      components: [
-        "Header saldo con barra proporzionale",
-        "Riga stepper editabile per quote",
-        "Riga transazione (importo tabellare + tag categoria)",
-        "Bottom sheet di conferma reversibile",
-      ],
-    },
-    testingAndIteration: {
-      summary: "Dai test sul prototipo emerge un dubbio. È possibile recuperare i soldi accantonati?",
-      iterations: [
-        {
-          round: "Iterazione 01",
-          issueFound:
-            "Gli utenti temevano che i fondi tasse fossero congelati dalla banca.",
-          changeMade:
-            "Rinominato 'Tasse bloccate' in 'Riserva fiscale (Accessibile)' aggiungendo un richiamo chiaro al trasferimento inverso.",
-        },
-        {
-          round: "Iterazione 02",
-          issueFound:
-            "Le piccole etichette percentuali vicino alle barre avevano contrasto al limite.",
-          changeMade:
-            "Aumentato il corpo monospaziato a 13 px e scurito il token secondario per superare agevolmente WCAG AA.",
-        },
-      ],
-    },
-    finalSolution: {
-      summary: "Prima di confermare la ripartizione, si possono modificare le percentuali e vedere il nuovo saldo.",
-      highlights: [
-        "Lettura immediata del saldo realmente spendibile in due secondi",
-        "Anteprima trasparente della ripartizione fiscale su ogni pagamento in entrata",
-        "Gerarchia monocromatica verificata WCAG, priva di gamification superflua",
-      ],
-      gallery: [
-        {
-          id: "vela-1",
-          title: "Architettura dell'informazione & Modello a riserve",
-          caption:
-            "Mappatura degli incassi direttamente in Disponibile, Riserva fiscale e Autonomia di studio.",
-          aspect: "wide",
-          motif: "architecture",
-        },
-        {
-          id: "vela-2",
-          title: "Micro-flusso di conferma ripartizione",
-          caption:
-            "Regolazione inline delle quote senza uscire dal contesto della notifica.",
-          aspect: "square",
-          motif: "mobile",
-        },
-        {
-          id: "vela-3",
-          title: "Tipografia tabellare & Token contabili",
-          caption:
-            "Allineamento numerico coerente tra saldi, date e percentuali.",
-          aspect: "square",
-          motif: "tokens",
-        },
-      ],
-    },
-    outcomesAndLearnings: {
-      qualitativeOutcomes: [
-        "La schermata iniziale separa la cifra spendibile dai soldi accantonati.",
-      ],
-      learnings: [
-        "La parola “bloccato” fa pensare che la somma non sia più disponibile. “Accantonato” descrive meglio cosa succede.",
-      ],
-    },
-  },
-  {
-    slug: "healthcare-service-redesign",
-    number: "02",
-    title: "CuraLink",
-    subtitle: "Prenotare una visita specialistica in quattro passaggi.",
-    category: "Prenotazioni sanitarie",
-    year: "2025",
-    role: "UX Researcher & Product Designer",
-    duration: "10 settimane",
-    isDemo: true,
-    problemSummary: "Per vedere le date disponibili, i pazienti devono prima interpretare i codici dell’impegnativa.",
-    cardSpan: "standard",
-    accentTone: "#151515",
-    coverMotif: "healthcare",
-    prototypeLink: {
-      label: "Service blueprint & flusso navigabile",
-      href: null,
-    },
-    overview: {
-      summary: "CuraLink permette di cercare una sede e prenotare una visita per sé o per un familiare, da telefono o computer.",
-      deliverables: [
-        "Service blueprint tra touchpoint digitali e sportello",
-        "Architettura form accessibile WCAG 2.2 AA",
-        "Flusso di prenotazione progressivo & checklist pre-visita",
-        "Linee guida di linguaggio chiaro",
-      ],
-      teamContext: "Servizio ambulatoriale online e allo sportello.",
-    },
-    contextAndChallenge: {
-      narrative: "Il portale chiede di scegliere un reparto anche a chi conosce solo il nome della visita.",
-      constraints: [
-        "Utilizzabile senza sforzo da tastiera, screen reader e con zoom browser al 200%",
-        "Alto impatto emotivo: errori e stati ambigui generano ansia concreta",
-        "Supportare sia pazienti diretti sia familiari che prenotano per conto di terzi",
-      ],
-    },
-    myRole: {
-      summary: "Il lavoro riguarda la sequenza dei passaggi, l’accessibilità e la riscrittura dei testi.",
-      responsibilities: [
-        "Analizzare i percorsi di prenotazione esistenti per carico cognitivo e barriere WCAG",
-        "Riprogettare la validazione multi-step con indicazioni chiare di recupero errore",
-        "Creare una scheda pre-visita con documenti richiesti, digiuno e trasporti",
-        "Progettare calendari ad alto contrasto con target ampi e leggibili",
-      ],
-    },
-    research: {
-      approach: "L’analisi individua i passaggi in cui è più facile commettere errori e verifica i requisiti WCAG 2.2 AA.",
-      methods: [
-        "Audit euristico di accessibilità",
-        "Mappatura scenari caregiver",
-        "Analisi di leggibilità dei testi",
-        "Tassonomia degli stati di errore",
-      ],
-      findings: [
-        {
-          code: "H-01",
-          observation:
-            "Gli utenti abbandonano i moduli quando la formattazione del codice ricetta fallisce senza spiegare quali cifre servano.",
-          source: "Audit attriti nei form",
-        },
-        {
-          code: "H-02",
-          observation:
-            "I calendari nascondono le prime date libere dietro mesi vuoti, costringendo a ripetuti clic manuali.",
-          source: "Analisi interazione calendario",
-        },
-        {
-          code: "H-03",
-          observation:
-            "Le schermate di conferma raramente spiegano come prepararsi alla visita, generando telefonate allo sportello.",
-          source: "Analisi touchpoint di servizio",
-        },
-      ],
-    },
-    keyInsights: [
-      {
-        id: "hc-01",
-        tag: "Progressive Disclosure",
-        title: "Una decisione chiara per step abbatte gli errori",
-        finding:
-          "Separare scelta della prestazione, scoperta della data e dati del paziente evita il sovraccarico visivo.",
-        implication:
-          "Sostituire moduli monolitici da 18 campi con un percorso guidato in 4 fasi con riepilogo modificabile.",
-      },
-      {
-        id: "hc-02",
-        tag: "Scoperta Date",
-        title: "Mostrare subito la prima disponibilità utile",
-        finding:
-          "Settimane vuote costringono a ricerche frustranti quando si desidera semplicemente il primo slot disponibile.",
-        implication:
-          "Affiancare al calendario accessibile una fascia 'Prime disponibilità utili' selezionabile in un tocco.",
-      },
-      {
-        id: "hc-03",
-        tag: "Continuità di Cura",
-        title: "Il percorso prosegue dopo la conferma",
-        finding:
-          "Sapere quali documenti portare conta quanto bloccare l'orario.",
-        implication:
-          "Generare subito una scheda pre-visita stampabile e condivisibile al termine della prenotazione.",
-      },
-    ],
-    problemDefinition: {
-      statement:
-        "Pazienti e caregiver hanno bisogno di un percorso di prenotazione calmo e accessibile che traduca i requisiti clinici in passi chiari e confermi con semplicità come prepararsi alla visita.",
-      howMightWe: [
-        "Come aiutare i pazienti ad abbinare la ricetta alla visita corretta senza gergo medico?",
-        "Come rendere rapida la scelta della data per utenti da tastiera e screen reader?",
-        "Come garantire che il paziente arrivi preparato senza dover chiamare l'accettazione?",
-      ],
-    },
-    userJourney: [
-      {
-        stage: "01. Inserimento ricetta",
-        userAction: "Inserisce il motivo della visita o il codice impegnativa.",
-        painPoint: "Errori di formato criptici senza guida visiva.",
-        opportunity:
-          "Mostrare una guida illustrata sul codice ricetta con input flessibile.",
-      },
-      {
-        stage: "02. Sede e orario",
-        userAction: "Confronta distanza e prime date disponibili.",
-        painPoint: "Scorrere tre mesi vuoti sul calendario.",
-        opportunity:
-          "Evidenziare subito i primi slot liberi con indicazioni di raggiungibilità.",
-      },
-      {
-        stage: "03. Dati paziente",
-        userAction: "Conferma i contatti o prenota per un familiare.",
-        painPoint: "Incertezza su quale numero riceverà i promemoria.",
-        opportunity:
-          "Selettore esplicito 'Per me / Per un familiare' con instradamento chiaro degli SMS.",
-      },
-      {
-        stage: "04. Preparazione",
-        userAction: "Consulta conferma e istruzioni pre-visita.",
-        painPoint: "Regole di preparazione sepolte in allegati PDF.",
-        opportunity:
-          "Checklist strutturata con stampa in un clic ed esportazione in calendario.",
-      },
-    ],
-    ideation: {
-      summary: "Una lista permette di confrontare le sedi anche senza consultare la mappa.",
-      explorations: [
-        {
-          label: "Ricerca cliniche basata su mappa",
-          decision: "Discarded",
-          rationale:
-            "I cluster di pin creavano trappole da tastiera e nascondevano i tempi di attesa.",
-        },
-        {
-          label: "Lista prime disponibilità + mappa opzionale",
-          decision: "Selected",
-          rationale:
-            "Prioritizza disponibilità e accessibilità mantenendo chiara la posizione.",
-        },
-        {
-          label: "Barra riepilogo persistente",
-          decision: "Selected",
-          rationale:
-            "Rassicura l'utente a ogni step su ciò che ha selezionato prima della conferma finale.",
-        },
-      ],
-    },
-    wireframes: {
-      summary: "I wireframe mostrano campi obbligatori, messaggi di errore e ordine di navigazione da tastiera.",
-      comparison: {
-        title: "Scoperta degli slot di appuntamento",
-        beforeLabel: "Prima — Griglia mensile vuota",
-        afterLabel: "Dopo — Acceleratore prime disponibilità + griglia semantica",
-        beforePoints: [
-          "Si apre sul mese corrente anche con zero disponibilità",
-          "Solo puntini colorati distinguono date libere e occupate",
-          "Indirizzo della sede nascosto fino alla schermata finale",
-        ],
-        afterPoints: [
-          "Salta automaticamente alla prima settimana libera con 3 card rapide",
-          "Disponibilità codificata tramite forma, bordo ed etichette ARIA esplicite",
-          "Sede, accessibilità trasporti e note pre-visita visibili subito",
-        ],
-        rationale:
-          "Eliminare clic a vuoto sul calendario rispetta il tempo del paziente e garantisce chiarezza non dipendente dal solo colore.",
-      },
-    },
-    visualDesign: {
-      summary: "Testi a contrasto elevato e separatori distinguono le sezioni anche con lo zoom al 200%.",
-      principles: [
-        "Corpo minimo di 16 px e interlinea ampia (1,6) su tutte le istruzioni cliniche",
-        "Anelli di focus ben visibili (`2px solid #FF4D24` con offset) su ogni controllo",
-        "Nessun affidamento esclusivo al colore per disponibilità o errori di validazione",
+        "Stati subito riconoscibili tramite pillole semantiche (Pronta al ritiro, In preparazione, Allergeni)",
+        "Pulsanti primari larghi e leggibili ('Segna servita', '+ Aggiungi comanda') utilizzabili con una sola mano",
+        "Griglia rapida dei 32 tavoli (19/32 occupati) e menù sempre ricercabile per piatto o allergene",
       ],
       mockupType: "both",
       screenLabels: [
-        "Stepper guidato & Abbina ricetta",
-        "Selettore slot accessibile",
-        "Riepilogo pre-visita stampabile",
+        "Sala · 32 tavoli",
+        "Comande live",
+        "Ricettario e allergeni",
+        "Ordini fornitori web",
       ],
     },
     designSystem: {
-      summary: "La libreria comprende moduli, avvisi e riepiloghi stampabili.",
+      summary:
+        "Un sistema di token coerente tra web e mobile che privilegia leggibilità, contrasto e riconoscimento immediato degli stati operativi.",
       tokens: [
-        { name: "--hc-canvas", value: "#F4F3EE", usage: "Sfondo carta caldo anti-abbagliamento", swatch: "#F4F3EE" },
-        { name: "--hc-ink", value: "#151515", usage: "Istruzioni cliniche primarie (16,5:1)", swatch: "#151515" },
-        { name: "--hc-focus", value: "#FF4D24", usage: "Focus tastiera & indicatore step", swatch: "#FF4D24" },
-        { name: "--hc-border", value: "#D8D7D1", usage: "Separatori sottili di campi e card", swatch: "#D8D7D1" },
+        {
+          name: "brand.primary",
+          value: "#1D5BFF",
+          usage: "CTA primarie, tab attiva, bordo tavoli occupati",
+          swatch: "#1D5BFF",
+        },
+        {
+          name: "surface.canvas",
+          value: "#FFFFFF",
+          usage: "Sfondo card comande, tavoli e ricettario ad alta leggibilità",
+          swatch: "#FFFFFF",
+        },
+        {
+          name: "status.ready",
+          value: "#DCFCE7",
+          usage: "Badge stato 'Pronta al ritiro'",
+          swatch: "#DCFCE7",
+        },
+        {
+          name: "status.warning",
+          value: "#FEF3C7",
+          usage: "Badge 'In preparazione' e avvisi Allergeni",
+          swatch: "#FEF3C7",
+        },
       ],
       components: [
-        "Stepper accessibile con icone di stato completato",
-        "Riepilogo errori inline + suggerimento di correzione",
-        "Gruppo radio card per selezione orario",
-        "Modulo checklist pre-visita",
+        "Griglia Tavoli numerata (stato occupato/libero)",
+        "Card Comanda con badge stato e pulsante 'Segna servita'",
+        "Filtri a pillola (Tutte / Pronte / In Corso / Inviate)",
+        "Scheda Piatto con badge Allergeni e ingredienti",
+        "Barra di navigazione mobile (Tavoli · Comande · Ricettario · Conti)",
+        "Modulo web gestione ordini fornitori",
       ],
     },
     testingAndIteration: {
-      summary: "I test riguardano la tastiera, lo zoom e le prenotazioni per conto di altre persone.",
+      summary:
+        "Il percorso Lean UX ha rifinito i flussi chiave per eliminare attriti tra accesso iniziale, gestione delle comande e consultazione degli allergeni.",
       iterations: [
         {
           round: "Iterazione 01",
           issueFound:
-            "I caregiver esitavano davanti al campo 'Il tuo numero di telefono'.",
+            "Mostrare subito tutti i moduli confondeva il personale operativo rispetto alle funzioni amministrative.",
           changeMade:
-            "Separati 'Dati del paziente' da 'Chi deve ricevere i promemoria SMS?' con microcopy trasparente.",
+            "Introdotta la scelta ruolo iniziale ('Qual è il tuo ruolo?') che separa Amministratore e Operatore (Sala, Cucina, Magazzino).",
         },
         {
           round: "Iterazione 02",
           issueFound:
-            "I pulsanti data risultavano stretti su schermi da 390 px.",
+            "Durante il servizio in sala era necessario controllare allergeni e ingredienti senza uscire dal flusso comande.",
           changeMade:
-            "Passaggio su mobile a card impilate alte 52 px con chiara gerarchia giorno + orario.",
+            "Integrato il Ricettario nella tab bar mobile con ricerca per piatto o allergene e badge gialli ad alta visibilità.",
         },
       ],
     },
     finalSolution: {
-      summary: "Al termine della prenotazione si possono controllare i dati e stampare le istruzioni per la visita.",
+      summary:
+        "Chef OS centralizza tutti i processi operativi della ristorazione — dal pre-servizio alla chiusura — in un’unica piattaforma web e mobile, riducendo tempi, errori e stress di reparto.",
       highlights: [
-        "Piena operabilità da tastiera e screen reader su calendario e stepper",
-        "Guida in linguaggio semplice per ricette e supporto ai caregiver",
-        "Checklist pre-visita concreta e stampabile dopo la conferma",
+        "Interfaccia adattata per ruolo: Amministratore (web) e Operatore (Sala, Cucina, Magazzino)",
+        "4 strumenti chiave sul turno: Slider Ricettario, Camera HACCP, Panic Button SOS e Voice To Task",
+        "Flusso mobile Sala con griglia 32 tavoli, comande sincronizzate e menù allergeni sempre disponibile",
       ],
       gallery: [
         {
-          id: "hc-g1",
-          title: "Service Blueprint & Touchpoint",
+          id: "chef-g1",
+          title: "Architettura per ruoli e Modalità Servizio",
           caption:
-            "Allineamento tra schermate di prenotazione digitale e passaggio allo sportello.",
+            "Separazione tra Dashboard Generale amministrativa e flussi operativi di Sala, Cucina e Magazzino.",
           aspect: "wide",
           motif: "flow",
         },
         {
-          id: "hc-g2",
-          title: "Card selezione slot su mobile",
+          id: "chef-g2",
+          title: "Mobile Flow — Tavoli e Comande",
           caption:
-            "Aree touch generose con stati di disponibilità inequivocabili.",
+            "Selezione immediata del tavolo, creazione/aggiornamento comande e conferma 'Segna servita' in un tocco.",
           aspect: "square",
           motif: "mobile",
         },
         {
-          id: "hc-g3",
-          title: "Colonna riepilogo desktop",
+          id: "chef-g3",
+          title: "Ricettario e verifica allergeni",
           caption:
-            "Panoramica persistente della prenotazione che evita sorprese alla conferma.",
+            "Ricerca rapida per piatto o allergene con ingredienti e avvisi sempre pronti durante il servizio.",
           aspect: "square",
-          motif: "desktop",
-        },
-      ],
-    },
-    outcomesAndLearnings: {
-      qualitativeOutcomes: [
-        "Il riepilogo raccoglie data, sede e documenti da portare alla visita.",
-      ],
-      learnings: [
-        "Un esempio accanto al campo aiuta a trovare il codice giusto sull’impegnativa.",
-      ],
-    },
-  },
-  {
-    slug: "ecommerce-design-system",
-    number: "03",
-    title: "Atelier Forma",
-    subtitle: "Un catalogo online per più marchi.",
-    category: "Design system per e-commerce",
-    year: "2025",
-    role: "Design Systems Lead",
-    duration: "12 settimane",
-    isDemo: true,
-    problemSummary: "Prezzi, filtri e pulsanti di acquisto cambiano da un marchio all’altro e tra telefono e computer.",
-    cardSpan: "standard",
-    accentTone: "#FF4D24",
-    coverMotif: "ecommerce",
-    prototypeLink: {
-      label: "Libreria token & specifiche componenti",
-      href: null,
-    },
-    overview: {
-      summary: "Atelier Forma raccoglie in un’unica libreria i componenti del catalogo, del carrello e del pagamento.",
-      deliverables: [
-        "Tassonomia token multilivello (Primitivi → Semantici → Componenti)",
-        "42 componenti Figma responsive documentati",
-        "Architettura griglia prodotto, drawer filtri e carrello",
-        "Linee guida di contribuzione e governance",
-      ],
-      teamContext: "Catalogo e acquisti su desktop e mobile.",
-    },
-    contextAndChallenge: {
-      narrative: "Le foto delle collezioni occupano gran parte della pagina e rendono difficile trovare il pulsante di acquisto.",
-      constraints: [
-        "Sostenere sia lo storytelling editoriale ricco di immagini sia il filtraggio denso del catalogo",
-        "Mantenere nomi di token rigorosamente semantici affinché le campagne stagionali non compromettano il contrasto",
-        "Eliminare implementazioni duplicate di pulsanti, badge e righe prezzo tra team",
-      ],
-    },
-    myRole: {
-      summary: "Il lavoro parte dal confronto delle schermate esistenti e arriva alla documentazione dei componenti in Figma.",
-      responsibilities: [
-        "Inventario dell'interfaccia su PLP, PDP, ricerca e checkout",
-        "Definizione scala di spaziatura, scala tipografica e coppie cromatiche verificate",
-        "Progettazione di varianti Product Card adattive tra contesti editoriali e acquisto rapido",
-        "Allineamento con le convenzioni frontend (CSS custom properties & pattern ARIA)",
-      ],
-    },
-    research: {
-      approach: "Il confronto tra file di design e pagine online evidenzia dove le versioni si discostano.",
-      methods: [
-        "Audit inventario componenti",
-        "Mappatura token design-codice",
-        "Euristiche di usabilità checkout",
-        "Stress-test sui breakpoint responsive",
-      ],
-      findings: [
-        {
-          code: "DS-01",
-          observation:
-            "Sette altezze di pulsante leggermente diverse e quattro raggi di curvatura coesistevano nello stesso funnel d'acquisto.",
-          source: "Inventario interfaccia",
-        },
-        {
-          code: "DS-02",
-          observation:
-            "Gli overlay promozionali posizionavano testo direttamente sopra fotografie imprevedibili, fallendo i controlli di contrasto.",
-          source: "Revisione QA visivo",
-        },
-        {
-          code: "DS-03",
-          observation:
-            "Mancavano regole condivise su come i cataloghi desktop a 4 colonne dovessero adattarsi ai tablet da 768 px.",
-          source: "Critica di handoff",
-        },
-      ],
-    },
-    keyInsights: [
-      {
-        id: "ec-01",
-        tag: "Disciplina dei Token",
-        title: "I token semantici proteggono l'identità senza rompere il contrasto",
-        finding:
-          "Codici esadecimali copiati manualmente nei file rendono fragili gli aggiornamenti di tema.",
-        implication:
-          "Collegare ogni componente a token semantici di superficie, inchiostro, bordo e accento.",
-      },
-      {
-        id: "ec-02",
-        tag: "Editoriale + Utilità",
-        title: "Separare immagini e metadati garantisce leggibilità",
-        finding:
-          "Collocare prezzi e titoli sotto cornici pulite evita cali di contrasto sui capi chiari.",
-        implication:
-          "Usare cornici architettoniche sottili con piè di pagina tipografico dedicato sotto ogni foto prodotto.",
-      },
-      {
-        id: "ec-03",
-        tag: "Movimento Prevedibile",
-        title: "Feedback di stato sobri battono animazioni invasive all'hover",
-        finding:
-          "Zoom aggressivi e badge ballerini distraggono chi confronta taglie e prezzi.",
-        implication:
-          "Limitare il movimento delle card a uno scale controllato di 220 ms (1,03x) e netti accenti su freccia e sottolineatura.",
-      },
-    ],
-    problemDefinition: {
-      statement:
-        "I team retail di design e sviluppo necessitano di un sistema di componenti tokenizzato e condiviso che custodisca la raffinatezza editoriale mantenendo navigazione e checkout immediati.",
-      howMightWe: [
-        "Come unire storytelling da lookbook e utilità di catalogo dentro una sola griglia tipografica?",
-        "Come rendere i nomi dei token subito leggibili sia per i designer sia per i frontend engineer?",
-        "Come garantire per default contrasto e target touch minimi all'interno di ogni componente?",
-      ],
-    },
-    userJourney: [
-      {
-        stage: "01. Ingresso editoriale",
-        userAction: "Esplora il racconto di campagna stagionale.",
-        painPoint: "Impossibile passare dalla foto editoriale alle specifiche del prodotto.",
-        opportunity:
-          "Richiami numerati in indice collegati fluidamente ai drawer PDP.",
-      },
-      {
-        stage: "02. Filtri catalogo",
-        userAction: "Filtra per materiale, taglia e disponibilità.",
-        painPoint: "I filtri attivi spariscono durante lo scroll su mobile.",
-        opportunity:
-          "Barra sticky dei filtri attivi con rimozione in un singolo tocco.",
-      },
-      {
-        stage: "03. Scheda prodotto",
-        userAction: "Esamina misure, materiali e guida taglie.",
-        painPoint: "Informazioni chiave sepolte in paragrafi non formattati.",
-        opportunity:
-          "Tabella specifiche monospaziata abbinata a selettori taglia tattili.",
-      },
-      {
-        stage: "04. Carrello e checkout",
-        userAction: "Rivede il drawer carrello e procede al pagamento.",
-        painPoint: "Spese di spedizione impreviste solo all'ultima schermata.",
-        opportunity:
-          "Riepilogo trasparente dei costi già nel drawer laterale del carrello.",
-      },
-    ],
-    ideation: {
-      summary: "Le prove mettono a confronto schede prodotto con quantità diverse di informazioni.",
-      explorations: [
-        {
-          label: "Card prodotto con testo in sovrimpressione",
-          decision: "Discarded",
-          rationale:
-            "Falliva il contrasto sulle foto chiare e disturbava la silhouette dell'oggetto.",
-        },
-        {
-          label: "Card architettoniche a filo sottile",
-          decision: "Selected",
-          rationale:
-            "Mantiene la fotografia pura dando respiro a titolo, materiale e prezzo tabellare.",
-        },
-        {
-          label: "Naming piatto a singolo livello",
-          decision: "Discarded",
-          rationale:
-            "Nomi legati al colore letterale impedivano temi futuri senza riscrivere codice.",
-        },
-      ],
-    },
-    wireframes: {
-      summary: "I wireframe mostrano come cambiano le colonne e la barra di navigazione a 390, 768 e 1440 pixel.",
-      comparison: {
-        title: "Card di catalogo e architettura filtri",
-        beforeLabel: "Prima — Componenti catalogo improvvisati",
-        afterLabel: "Dopo — Griglia tokenizzata e card a filo sottile",
-        beforePoints: [
-          "Proporzioni immagine incoerenti che spezzavano le righe",
-          "Badge a basso contrasto sovrapposti alla fotografia",
-          "Nessun pattern di focus tastiera condiviso tra i filtri",
-        ],
-        afterPoints: [
-          "Rapporto editoriale bloccato 4:5 con ritmo di griglia prevedibile",
-          "Barra metadati dedicata con contrasto AA garantito",
-          "Anello di focus unificato e controlli semantici su tutti i drawer",
-        ],
-        rationale:
-          "Un ritmo spaziale prevedibile lascia alla fotografia il peso emotivo, mentre i controlli restano discreti e affidabili.",
-      },
-    },
-    visualDesign: {
-      summary: "I titoli usano Space Grotesk. Prezzi e codici prodotto usano IBM Plex Mono.",
-      principles: [
-        "Bordi sottili da 1 px (`#D8D7D1`) al posto di ombre invadenti",
-        "Raggio intenzionale di 2 px per precisione architettonica",
-        "Unico accento vermiglio riservato allo stato attivo, avvisi stock e CTA primaria",
-      ],
-      mockupType: "desktop",
-      screenLabels: [
-        "Matrice architettura token",
-        "Griglia catalogo editoriale",
-        "Vista specifiche scheda prodotto",
-      ],
-    },
-    designSystem: {
-      summary: "A ogni variabile di Figma corrisponde una proprietà CSS.",
-      tokens: [
-        { name: "--af-bg-canvas", value: "#F4F3EE", usage: "Sfondo editoriale storefront", swatch: "#F4F3EE" },
-        { name: "--af-text-primary", value: "#151515", usage: "Titoli prodotto e prezzi", swatch: "#151515" },
-        { name: "--af-border-subtle", value: "#D8D7D1", usage: "Linee di griglia e tabelle", swatch: "#D8D7D1" },
-        { name: "--af-accent-cta", value: "#FF4D24", usage: "Variante attiva & evidenza carrello", swatch: "#FF4D24" },
-      ],
-      components: [
-        "Card prodotto editoriale (4:5 + slot aggiunta rapida)",
-        "Matrice radio accessibile per selezione taglia",
-        "Drawer carrello laterale con gestione focus",
-        "Accordion filtri con chip attivi",
-      ],
-    },
-    testingAndIteration: {
-      summary: "Le prove includono titoli lunghi in più lingue, prodotti esauriti e schermi stretti.",
-      iterations: [
-        {
-          round: "Iterazione 01",
-          issueFound:
-            "I nomi prodotto lunghi andavano a capo in modo sbilanciato accanto al prezzo.",
-          changeMade:
-            "Prezzo ancorato a una colonna tabellare dedicata allineata a destra con limite pulito a due righe per il titolo.",
-        },
-        {
-          round: "Iterazione 02",
-          issueFound:
-            "I pulsanti di aggiunta rapida dipendevano dall'hover su desktop, penalizzando il touch.",
-          changeMade:
-            "Resa l'aggiunta rapida accessibile da focus tastiera e tramite trigger essenziale persistente su touch.",
-        },
-      ],
-    },
-    finalSolution: {
-      summary: "I marchi possono cambiare immagini e colori mantenendo nella stessa posizione prezzi, filtri e pulsanti.",
-      highlights: [
-        "Corrispondenza 1:1 tra variabili Figma e CSS per un handoff fluido",
-        "Regole di layout responsive a 12 colonne coerenti da 320 px a 1920 px",
-        "Tipografia verificata per contrasto e flussi d'acquisto operabili da tastiera",
-      ],
-      gallery: [
-        {
-          id: "ec-g1",
-          title: "Gerarchia e scala dei token",
-          caption:
-            "Livelli primitivi, semantici e di componente mappati su variabili CSS.",
-          aspect: "wide",
           motif: "tokens",
         },
-        {
-          id: "ec-g2",
-          title: "Regole di griglia responsive",
-          caption:
-            "Transizioni adattive a 2, 3 e 4 colonne senza deriva visiva.",
-          aspect: "square",
-          motif: "wireframe",
-        },
-        {
-          id: "ec-g3",
-          title: "Tabella specifiche PDP",
-          caption:
-            "Specifiche monospaziate editoriali per dimensioni, cura e materiali.",
-          aspect: "square",
-          motif: "desktop",
-        },
       ],
     },
     outcomesAndLearnings: {
       qualitativeOutcomes: [
-        "Catalogo e carrello usano gli stessi componenti per prezzi e disponibilità.",
+        "Riunisce in un solo flusso digitale attività oggi disperse tra carta, Excel e chat informali.",
+        "Traduce i reali momenti critici del turno (16:00–23:30) in soluzioni operative mirate e tracciabili.",
       ],
       learnings: [
-        "Per documentare una scheda prodotto servono anche esempi con titoli lunghi e articoli esauriti.",
+        "In contesti ad alta pressione come la cucina, semplicità e chiarezza visiva contano più del numero di funzioni.",
+        "Partire dalla ricerca sul campo fa emergere bisogni invisibili, come il bisogno di controllo sull’HACCP più che di tempo.",
       ],
     },
   },
   {
-    slug: "digital-product-dashboard",
-    number: "04",
-    title: "Helios Ops",
-    subtitle: "Quali anomalie della rete richiedono un intervento immediato?",
-    category: "Monitoraggio energetico",
-    year: "2024",
-    role: "Senior UX/UI Designer",
-    duration: "9 settimane",
-    isDemo: true,
-    problemSummary: "Con 24 grafici sullo schermo, è difficile distinguere un guasto da una variazione normale.",
+    slug: "connesso",
+    number: "02",
+    title: "Connesso",
+    subtitle:
+      "Passaggi di consegne chiari per studenti e lavoratori durante i periodi di assenza.",
+    category: "App mobile · Passaggi di consegne e collaborazione",
+    year: "2026",
+    role: "UX/UI Designer",
+    duration: "8 settimane",
+    isDemo: false,
+    problemSummary:
+      "Quando ci si assenta da studio o lavoro, attività in sospeso, appunti e scadenze si disperdono tra chat ed email, rendendo stressanti sia la delega sia il rientro.",
     cardSpan: "wide",
-    accentTone: "#151515",
-    coverMotif: "dashboard",
+    accentTone: "#FF4D24",
+    coverMotif: "connesso",
     prototypeLink: {
-      label: "Workspace interattivo di triage",
+      label: "Prototipo interattivo",
       href: null,
     },
     overview: {
-      summary: "Helios Ops ordina gli avvisi per gravità e mostra i dati di ogni impianto a fianco della lista.",
+      summary:
+        "Connesso è l’applicazione mobile pensata per studenti e lavoratori che facilita i passaggi di consegne prima di un’assenza, rende chiara la presa in carico da parte di colleghi o compagni e prepara un riepilogo ordinato al rientro.",
       deliverables: [
-        "Task analysis degli analisti & flusso di triage",
-        "Architettura di densità informativa e gerarchia",
-        "Grammatica personalizzata di data visualization e tabelle",
-        "Pattern di ispezione e comando keyboard-first",
+        "Ricerca utente con studenti e lavoratori",
+        "Flussi di delega, presa in carico e rientro",
+        "Wireframe mobile e prototipo interattivo",
+        "UI kit modulare e stati di notifica",
       ],
-      teamContext: "Pannello di controllo per operatori di rete.",
+      teamContext:
+        "Progetto UX/UI mobile dedicato alla continuità operativa nei gruppi di studio e nei team di lavoro durante le assenze.",
     },
     contextAndChallenge: {
-      narrative: "Durante un guasto, passare da un grafico all’altro fa perdere di vista gli altri allarmi.",
+      narrative:
+        "Che si tratti di ferie, malattia o assenze da lezioni e progetti di gruppo, passare le consegne in modo ordinato è quasi sempre improvvisato. Le informazioni essenziali finiscono sparse in chat lunghe, causando interruzioni durante l’assenza e accumulo di lavoro al rientro.",
       constraints: [
-        "Sostenere turni di monitoraggio di 8 ore senza affaticamento visivo",
-        "Alta densità informativa su schermi da 1440 px+ restando ispezionabile su tablet da 768 px",
-        "Differenziazione sicura anche per daltonismo tra stati nominali, di attenzione e critici",
+        "Compilabile in meno di 5 minuti da smartphone, anche per assenze improvvise",
+        "Adatto sia a gruppi universitari (appunti, esami, progetti) sia a team di lavoro",
+        "Stati di presa in carico espliciti per evitare attività scoperte",
+        "Riepilogo al rientro sintetico per ripartire senza rileggere centinaia di messaggi",
       ],
     },
     myRole: {
-      summary: "Il progetto definisce le priorità degli avvisi, le regole dei grafici e il pannello dei dettagli.",
+      summary:
+        "Ho progettato l’esperienza utente e l’interfaccia end-to-end: dall’analisi delle difficoltà nei passaggi di consegne alla scheda assenza guidata, fino alla vista di riepilogo al rientro.",
       responsibilities: [
-        "Mappare la sequenza di risposta agli incidenti dall'allerta iniziale al log di causa radice",
-        "Sostituire indicatori radiali decorativi con sparkline ad alta precisione e fasce di soglia",
-        "Progettare un drawer contestuale affinché gli analisti non perdano mai il contesto tra pagine",
-        "Impostare uno stile dati monocromatico con marcatori vermiglio riservati alle sole anomalie",
+        "Intervistare studenti e lavoratori su come gestiscono ferie, malattie e progetti condivisi",
+        "Strutturare la scheda assenza in 3 passaggi (Periodo, Attività e referenti, Link e allegati)",
+        "Progettare la conferma di presa in carico e i promemoria sulle scadenze prioritarie",
+        "Disegnare la vista 'Al tuo rientro' con aggiornamenti, attività concluse e azioni in sospeso",
       ],
     },
     research: {
-      approach: "L’analisi segue gli operatori dal primo avviso alla verifica dei dati dell’impianto.",
+      approach:
+        "L’analisi ha osservato episodi reali di assenza nello studio e nel lavoro per individuare i punti di attrito nei tre momenti chiave: prima di staccare, durante l’assenza e al rientro.",
       methods: [
-        "Cognitive task analysis",
-        "Audit data-ink ratio",
-        "Mappatura dell'alert fatigue",
-        "Benchmark di scansione tabellare",
+        "Interviste qualitative",
+        "Analisi degli attriti nei passaggi di consegne",
+        "Benchmark competitivo (chat e task manager)",
+        "Test di usabilità sui flussi principali",
       ],
       findings: [
         {
-          code: "OP-01",
+          code: "R-01",
           observation:
-            "Gli analisti impiegano gran parte dei primi due minuti semplicemente per capire quali siti siano sani e quali degradati.",
-          source: "Analisi flusso di triage",
+            "Le consegne vengono spesso affidate a messaggi dell’ultimo minuto su WhatsApp, Slack o email, lasciando dubbi su priorità e posizione dei file.",
+          source: "Interviste qualitative",
         },
         {
-          code: "OP-02",
+          code: "R-02",
           observation:
-            "Aprire il dettaglio di un nodo in una nuova scheda spezza la memoria spaziale degli allarmi vicini.",
-          source: "Revisione attriti di navigazione",
+            "Senza una conferma chiara da parte del collega o compagno che subentra, chi è assente continua a controllare il telefono per timore di dimenticanze.",
+          source: "Diario comportamentale",
         },
         {
-          code: "OP-03",
+          code: "R-03",
           observation:
-            "Palette arcobaleno rendono illeggibili i confronti multi-serie per utenti con deuteranopia.",
-          source: "Audit accessibilità",
+            "Al rientro anche dopo pochi giorni, ricostruire cosa è cambiato richiede ore di scorrimento tra chat disordinate.",
+          source: "Verifica sul flusso di rientro",
         },
       ],
     },
     keyInsights: [
       {
-        id: "op-01",
-        tag: "Design per Eccezioni",
-        title: "Silenziare gli stati sani fa emergere subito le anomalie",
+        id: "con-ins-01",
+        tag: "Responsabilità",
+        title: "Un passaggio di consegne funziona solo se è confermato",
         finding:
-          "Badge verdi su 40 nodi nominali creano disordine anziché rassicurazione.",
+          "Scrivere un elenco di attività in chat lascia ambiguità su chi se ne sia realmente fatto carico.",
         implication:
-          "Mostrare i parametri nominali in inchiostro neutro; riservare il vermiglio ad alto contrasto esclusivamente ai superamenti di soglia.",
+          "Introdurre un’azione rapida 'Prendo in carico' per ogni attività, con badge visibile del referente e scadenza.",
       },
       {
-        id: "op-02",
-        tag: "Ispezione Contestuale",
-        title: "Mantenere viva la panoramica mentre si ispeziona il dettaglio",
+        id: "con-ins-02",
+        tag: "Rapidità",
+        title: "Un’assenza improvvisa non lascia tempo per documenti lunghi",
         finding:
-          "Le transizioni a pagina intera costringono a tornare continuamente indietro durante incidenti multi-nodo.",
+          "In caso di imprevisti o malattia serve poter delegare l’essenziale in pochi minuti dal telefono.",
         implication:
-          "Introdurre un pannello laterale di ispezione navigabile da tastiera accanto alla coda live delle anomalie.",
+          "Strutturare una scheda guidata in 3 passi con priorità rapide, note sintetiche e link diretti ai materiali.",
       },
       {
-        id: "op-03",
-        tag: "Grammatica dei Dati",
-        title: "Le fasce di soglia valgono più dei numeri isolati",
+        id: "con-ins-03",
+        tag: "Rientro sereno",
+        title: "Il rientro è metà del problema del passaggio di consegne",
         finding:
-          "Un valore grezzo come '84,2 MW' dice poco senza il proprio intervallo operativo atteso.",
+          "Chi rientra spreca energie a riannodare i fili tra chat, cartelle condivise e appunti sparsi.",
         implication:
-          "Affiancare a ogni metrica tabellare una sparkline compatta con banda nominale e picco attuale.",
+          "Generare automaticamente la schermata 'Mentre eri assente' con attività completate, note lasciate e punti da riprendere.",
       },
     ],
     problemDefinition: {
       statement:
-        "I team operativi hanno bisogno di un'interfaccia di monitoraggio guidata dalle eccezioni che elimini il rumore di routine e guidi un'analisi rapida e contestuale delle cause.",
+        "Studenti e lavoratori hanno bisogno di un modo rapido e strutturato per affidare attività, appunti e scadenze durante un’assenza — e ritrovare un riepilogo chiaro al rientro — così da poter staccare davvero senza perdere il filo.",
       howMightWe: [
-        "Come comunicare la salute complessiva del sistema in una singola fascia header calma?",
-        "Come permettere di ispezionare la telemetria di un nodo senza perdere posizione nella coda?",
-        "Come rendere leggibili gli stati senza affidarsi solo alla distinzione rosso/verde?",
+        "Come permettere di preparare un passaggio di consegne completo da smartphone in meno di cinque minuti?",
+        "Come rendere certa la presa in carico di ogni attività così che chi si assenta possa staccare senza ansia?",
+        "Come trasformare il rientro in una lettura ordinata di due minuti invece che in ore di messaggi arretrati?",
       ],
     },
     userJourney: [
       {
-        stage: "01. Cambio turno",
-        userAction: "Verifica lo stato della flotta all'inizio del turno.",
-        painPoint: "Decine di widget di pari rilevanza nascondono gli incidenti aperti.",
-        opportunity:
-          "Header sobrio che sintetizza eccezioni attive rispetto ai nodi nominali.",
+        stage: "01. Prima dell’assenza",
+        userAction: "Imposta le date di assenza e raccoglie attività aperte, appunti e scadenze.",
+        painPoint: "Scrivere istruzioni sparse tra chat ed email richiede tempo e genera dimenticanze.",
+        opportunity: "Scheda guidata con tag di priorità, allegati e selezione rapida del referente.",
       },
       {
-        stage: "02. Triage anomalie",
-        userAction: "Identifica l'allarme che richiede azione immediata.",
-        painPoint: "Le severità appaiono visivamente troppo simili in tabelle lunghe.",
-        opportunity:
-          "Glifi geometrici distinti per severità (triangolo, rombo, punto) + marcatore vermiglio.",
+        stage: "02. Presa in carico",
+        userAction: "Assegna ogni attività in sospeso a un collega o compagno di corso.",
+        painPoint: "Incertezza se chi sostituisce abbia davvero visto e accettato il compito.",
+        opportunity: "Stato esplicito 'In carico' con conferma in un tocco e notifica immediata.",
       },
       {
-        stage: "03. Analisi profonda",
-        userAction: "Esamina il picco temporale e i log di manutenzione recenti.",
-        painPoint: "Cambiare pagina fa perdere il punto nella coda.",
-        opportunity:
-          "Drawer split-pane con avanzamento righe da tastiera (j/k).",
+        stage: "03. Durante l’assenza",
+        userAction: "I sostituti avanzano le attività, aggiungono note e chiudono le scadenze.",
+        painPoint: "Chi sostituisce scrive a chi è assente per chiedere dove siano link o file.",
+        opportunity: "Schede autonome con contesto, documenti collegati e stato aggiornato in un solo posto.",
       },
       {
-        stage: "04. Registro mitigazione",
-        userAction: "Annota l'intervento eseguito per il turno successivo.",
-        painPoint: "Note disperse in chat esterne scollegate.",
-        opportunity:
-          "Annotazione di turno datata inline agganciata direttamente all'evento.",
+        stage: "04. Al rientro",
+        userAction: "Torna operativo e riprende in mano corsi o progetti.",
+        painPoint: "Sovraccarico di messaggi arretrati e difficoltà a capire cosa resta da fare.",
+        opportunity: "Riepilogo 'Al tuo rientro' ordinato tra Completate, Note lasciate e Prossimi passi.",
       },
     ],
     ideation: {
-      summary: "Una coda di avvisi e una tabella sostituiscono la griglia di indicatori.",
+      summary:
+        "Confrontate tre soluzioni — chat dedicata, documento condiviso e schede strutturate di passaggio consegne — scegliendo un flusso leggero basato su card e stati di presa in carico.",
       explorations: [
         {
-          label: "Muro simmetrico di card KPI",
+          label: "Direzione A — Chat dedicata alle assenze",
           decision: "Discarded",
           rationale:
-            "Riquadri identici davano a metriche secondarie lo stesso risalto dei guasti attivi.",
+            "Riproduceva lo stesso disordine cronologico delle app di messaggistica, nascondendo lo stato dei compiti.",
         },
         {
-          label: "Coda eccezioni + Inspector split-pane",
+          label: "Direzione B — Schede di consegna guidate + Riepilogo al rientro",
           decision: "Selected",
           rationale:
-            "Rispecchia il flusso reale degli analisti: scansionare eccezioni, ispezionare contesto, registrare risoluzione.",
+            "Mantiene ogni attività leggibile con referente, priorità, allegati e sintesi automatica al ritorno.",
         },
         {
-          label: "Telemetria dark-mode neon",
-          decision: "Discarded",
+          label: "Direzione C — Modelli rapidi per studio e lavoro",
+          decision: "Merged",
           rationale:
-            "Linee luminose al neon generavano affaticamento e contrastavano con una leggibilità editoriale calma.",
+            "Aggiunti template pronti per consegne ricorrenti (lezioni/esami o ferie/turni lavorativi).",
         },
       ],
     },
     wireframes: {
-      summary: "I wireframe verificano la leggibilità dei codici, dei livelli di gravità e dei piccoli grafici a 1024 pixel.",
+      summary:
+        "Il flusso trasforma messaggi sparsi in una checklist ordinata in cui ogni attività passa chiaramente da In attesa a In carico fino a Completata.",
       comparison: {
-        title: "Panoramica monitoraggio e triage allarmi",
-        beforeLabel: "Prima — Muro uniforme di widget KPI",
-        afterLabel: "Dopo — Workbench guidato dalle eccezioni",
+        title: "Prima e dopo — Delega e rientro da un’assenza",
+        beforeLabel: "Passaggio su chat ed email (Prima)",
+        afterLabel: "Flusso strutturato Connesso (Dopo)",
         beforePoints: [
-          "16 indicatori incorniciati in competizione tra loro per attenzione",
-          "Stati codificati solo rosso/verde, inaccessibili ai daltonici",
-          "Ricaricamento completo di pagina per consultare ogni log di stazione",
+          "Compiti, file e scadenze dispersi tra più conversazioni",
+          "Nessuna conferma esplicita di chi copre ciascuna attività",
+          "Ore spese a rileggere messaggi arretrati al rientro",
         ],
         afterPoints: [
-          "Sistemi nominali sintetizzati con discrezione; anomalie ancorate in alto a sinistra",
-          "Doppia codifica dello stato tramite forma + etichetta testuale + contrasto",
-          "Ispezione immediata in split-pane che preserva la posizione di scroll",
+          "Unica scheda assenza con compiti, note e allegati",
+          "Conferma di presa in carico in un tocco con referente visibile",
+          "Riepilogo automatico 'Al tuo rientro' per ripartire subito",
         ],
         rationale:
-          "La gerarchia visiva deve riflettere l'urgenza operativa: quando tutto grida, nulla viene ascoltato.",
+          "Rendere espliciti referenti e aggiornamenti riduce l’ansia sia di chi si assenta sia di chi sostituisce.",
       },
     },
     visualDesign: {
-      summary: "I dati usano IBM Plex Mono. Il colore segnala le anomalie.",
+      summary:
+        "Interfaccia mobile pulita e leggibile, costruita su badge di stato immediati, gerarchia chiara e schede essenziali consultabili in pochi secondi.",
       principles: [
-        "Base monocromatica con Electric Vermilion riservato ai soli superamenti di soglia",
-        "Icone di stato basate sulla forma abbinate a etichette testuali conformi WCAG",
-        "Allineamento tabellare su ogni timestamp, valore di carico e delta",
+        "Stati di responsabilità inequivocabili (In attesa, In carico, Completata)",
+        "Gerarchia progressiva: panoramica sintetica in lista, note e allegati dentro la scheda",
+        "Navigazione mobile chiara tra Le mie assenze, In carico a me e Riepilogo rientro",
       ],
-      mockupType: "desktop",
+      mockupType: "mobile",
       screenLabels: [
-        "Panoramica coda eccezioni",
-        "Inspector telemetria split-pane",
-        "Grammatica sparkline con soglie",
+        "Scheda assenza",
+        "Passaggio consegne",
+        "Riepilogo al rientro",
       ],
     },
     designSystem: {
-      summary: "La libreria raccoglie righe di tabella, indicatori di stato e grafici compatti.",
+      summary:
+        "Superfici neutre abbinate a colori semantici essenziali per distinguere subito scadenze urgenti e coperture confermate.",
       tokens: [
-        { name: "--ops-surface", value: "#F4F3EE", usage: "Superficie di lavoro calibrata per luce diurna", swatch: "#F4F3EE" },
-        { name: "--ops-ink", value: "#151515", usage: "Serie primarie & valori telemetrici", swatch: "#151515" },
-        { name: "--ops-muted", value: "#595954", usage: "Baseline nominali & tacche assi", swatch: "#595954" },
-        { name: "--ops-alert", value: "#FF4D24", usage: "Marcatore anomalia attiva & banda soglia", swatch: "#FF4D24" },
+        {
+          name: "surface.paper",
+          value: "#F4F3EE",
+          usage: "Sfondo neutro pensato per ridurre il carico visivo",
+          swatch: "#F4F3EE",
+        },
+        {
+          name: "ink.primary",
+          value: "#151515",
+          usage: "Tipografia principale, azioni primarie e cornici card",
+          swatch: "#151515",
+        },
+        {
+          name: "accent.priority",
+          value: "#FF4D24",
+          usage: "Scadenze prioritarie e conferme in attesa",
+          swatch: "#FF4D24",
+        },
+        {
+          name: "status.covered",
+          value: "#DCFCE7",
+          usage: "Badge di presa in carico confermata e attività concluse",
+          swatch: "#DCFCE7",
+        },
       ],
       components: [
-        "Badge severità a doppia codifica (Forma + Etichetta)",
-        "Cella sparkline con fascia di soglia",
-        "Tabella telemetrica navigabile da tastiera",
-        "Inspector contestuale split-pane",
+        "Card Riepilogo Periodo di Assenza",
+        "Card Attività con pulsante 'Prendo in carico'",
+        "Badge Priorità e Referente",
+        "Sezione Note e Link condivisi",
+        "Feed cronologico 'Al tuo rientro'",
       ],
     },
     testingAndIteration: {
-      summary: "I test verificano quanto è facile trovare un guasto e se si rischia di chiudere un avviso per errore.",
+      summary:
+        "Le iterazioni sul prototipo hanno affinato il passaggio di conferma tra colleghi e la sintesi delle novità al rientro.",
       iterations: [
         {
           round: "Iterazione 01",
           issueFound:
-            "I timestamp monospaziati competevano visivamente con i nomi dei siti.",
+            "Assegnare un nome a un’attività non chiariva se il collega o compagno avesse già confermato la disponibilità.",
           changeMade:
-            "Abbassato il tono dei timestamp a contrasto secondario mantenendo in grassetto gli ID dei siti.",
+            "Separati gli stati 'In attesa di conferma' e 'In carico a [Nome]' con pulsante di accettazione in un tocco.",
         },
         {
           round: "Iterazione 02",
           issueFound:
-            "Su tablet da 768 px lo split-pane comprimeva troppo le colonne della tabella.",
+            "Il riepilogo al rientro diventava troppo lungo mostrando ogni singola modifica minore.",
           changeMade:
-            "Convertito l'inspector in un foglio scorrevole sotto i 1024 px con chiusura tramite tasto Escape.",
+            "Organizzata la vista 'Al tuo rientro' in tre blocchi netti: Completate, Da riprendere e Note lasciate.",
         },
       ],
     },
     finalSolution: {
-      summary: "Gli operatori possono esaminare un guasto senza perdere di vista gli altri avvisi.",
+      summary:
+        "Connesso rende leggeri i periodi di assenza per studenti e lavoratori: cinque minuti per passare le consegne, massima chiarezza per chi sostituisce e un riepilogo ordinato al rientro.",
       highlights: [
-        "Gerarchia guidata dalle eccezioni che abbatte il rumore visivo",
-        "Grammatica di data visualization accessibile per forma, colore e testo",
-        "Flusso di triage in split-pane che preserva sempre il contesto",
+        "Scheda assenza guidata in 3 passi, utile anche per imprevisti dell’ultimo minuto",
+        "Presa in carico confermata con referenti visibili e promemoria scadenze",
+        "Riepilogo automatico 'Al tuo rientro' per ripartire senza rincorrere le chat",
       ],
       gallery: [
         {
-          id: "op-g1",
-          title: "Layout Workbench & Inspector Split-Pane",
+          id: "con-g1",
+          title: "Flusso completo di consegna e rientro",
           caption:
-            "Visibilità della coda sempre attiva mentre si approfondisce la diagnostica di un nodo.",
+            "Ciclo continuo dalla creazione della scheda assenza alla copertura fino al riepilogo finale.",
           aspect: "wide",
-          motif: "desktop",
+          motif: "flow",
         },
         {
-          id: "op-g2",
-          title: "Specifica Sparkline Data-Ink",
+          id: "con-g2",
+          title: "Stati di delega e presa in carico",
           caption:
-            "Fasce operative inline con marcatori inequivocabili di superamento soglia.",
+            "Distinzione visiva immediata tra richieste in attesa, attività prese in carico e completate.",
+          aspect: "square",
+          motif: "mobile",
+        },
+        {
+          id: "con-g3",
+          title: "Vista 'Al tuo rientro'",
+          caption:
+            "Tutti gli aggiornamenti avvenuti durante l’assenza raccolti in Completate, Da riprendere e Note.",
           aspect: "square",
           motif: "architecture",
         },
-        {
-          id: "op-g3",
-          title: "Grammatica degli stati di allerta",
-          caption:
-            "Simboli di stato indipendenti dal colore verificati per l'accessibilità.",
-          aspect: "square",
-          motif: "tokens",
-        },
       ],
     },
     outcomesAndLearnings: {
       qualitativeOutcomes: [
-        "La lista degli avvisi resta visibile quando si aprono i dettagli di un impianto.",
+        "Sostituisce messaggi sparsi in chat con uno spazio condiviso ordinato per attività, file e referenti.",
+        "Riduce lo stress sia durante i giorni di assenza sia nel momento del rientro a studio o lavoro.",
       ],
       learnings: [
-        "Una sola icona per stato lascia più spazio ai dati da confrontare.",
+        "Progettare il rientro è importante quanto la delega: un passaggio di consegne funziona solo se chiudere il cerchio è semplice.",
+        "Gli stati di conferma espliciti creano molta più tranquillità rispetto alle notifiche generiche.",
       ],
     },
   },
